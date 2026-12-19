@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Due's Games | X-Archer is coming soon</title>
+<meta name="description" content="Due's Games makes mobile games. Our first, X-Archer, is a duel between two towers over one steel ball. Coming soon.">
+<meta name="theme-color" content="#141b33">
+<link rel="canonical" href="https://duesgames.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Due's Games">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:description" content="Two towers. One steel ball. X-Archer is coming soon.">
+<meta property="og:url" content="https://duesgames.com/">
+<meta property="og:image" content="https://duesgames.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="arena.webp">
+<style>
+@font-face{font-family:Cinzel;font-weight:400 900;src:url(cinzel.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(nunito.woff2) format('woff2');font-display:swap}
+:root{--navy:#141b33;--slate:#1f2c54;--gold:#d9a441;--pale:#f6d88a;--cream:#fff4d6;--sky:#c5c9ef}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{color:var(--cream);font:500 1.125rem/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+img{display:block}
+a{color:inherit;text-underline-offset:.25em}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:900;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.25rem)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:78rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+
+/* arena */
+.hero{position:relative;background:var(--sky);color:#200160;isolation:isolate}
+.top{position:relative;z-index:4;display:flex;align-items:center;gap:1.8rem;padding-block:1rem .6rem;font-weight:800;font-size:1rem}
+.mark{margin-right:auto;color:#c00270}
+.ink{fill:url(#lg)}
+.mark svg{filter:drop-shadow(0 2px 3px #96005a59);overflow:visible}
+.sea .ink,.space .ink{fill:#fff}
+.mark svg{display:block;height:3.1rem;width:auto}
+.foot svg{display:block;height:4rem;width:auto;color:#fff}
+.top nav{display:flex;gap:1.8rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.say{position:absolute;z-index:3;top:5.7rem;left:0;right:0;text-align:center;pointer-events:none}
+h1{font-size:clamp(2.2rem,4.5vw,4.3rem)}
+.say p{margin:.7rem auto 0;max-width:34rem;font-size:1.25rem;font-weight:700;line-height:1.45}
+.scene{position:relative;aspect-ratio:1280/576;margin-top:1rem;overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stage{position:absolute;inset:0 auto 0 0;height:100%;aspect-ratio:1280/576}
+.stage img{position:absolute;z-index:2;height:auto;pointer-events:none}
+.stage .bg{inset:0;z-index:0;width:100%;height:100%}
+.stage .a{left:2%;top:31.4%;width:5.7%}
+.stage .g{left:93.2%;top:31.6%;width:4.7%}
+canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+.tint{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}
+.sea .tint.s,.space .tint.p{opacity:1}
+.tint.s{background:linear-gradient(#0b5d9ecc,#0a3d7ad9)}
+.tint.p{background:linear-gradient(#0d0a2eeb,#2a1a5ccc)}
+.hero.sea,.hero.space{color:var(--cream)}
+.hero,.mark{transition:color .4s}
+.hud{position:absolute;z-index:3;left:50%;bottom:1.4rem;transform:translateX(-50%);display:flex;align-items:center;gap:.4rem;padding:.4rem;border:2px solid var(--gold);border-radius:1rem;background:linear-gradient(#1e2a4ef2,#111830f5);color:var(--cream)}
+.hud p{min-width:17.5rem;padding:0 1rem;font-weight:800;font-size:1rem;line-height:1.3;text-align:center}
+.hud fieldset{display:flex;border:0;padding:0}
+.hud legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hud input{position:absolute;opacity:0}
+.hud label{display:block;padding:.6rem 1rem;border-radius:.65rem;font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer}
+.hud label:hover{background:#2a3a6c}
+.hud input:checked+label{background:var(--gold);color:var(--navy)}
+.hud input:focus-visible+label{outline:3px solid var(--pale);outline-offset:2px}
+
+/* rules */
+.rules{background:var(--navy);border-top:4px solid var(--gold);padding-block:clamp(3.5rem,7vw,6rem) 0}
+.rules .lead{margin-top:1rem;max-width:40rem}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.75rem);margin-top:2.75rem}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--gold);border-radius:14px;overflow:hidden;list-style:none}
+.faces li{position:relative;aspect-ratio:1;background:url(heroes.webp) var(--x) var(--y)/400% 300%}
+.faces li:first-child{border-radius:11px 0 0 0}.faces li:nth-child(2){border-radius:0 11px 0 0}.faces li:nth-child(3){border-radius:0 0 0 11px}.faces li:last-child{border-radius:0 0 11px 0}
+.faces span{position:absolute;inset:auto 0 0;padding:1.6rem .6rem .4rem;font-size:.9375rem;font-weight:800;line-height:1.2;background:linear-gradient(transparent,#0b1126e0);border-radius:inherit}
+h3{margin-top:1.3rem;font-size:1.5rem;color:var(--pale)}
+.classes p{margin-top:.35rem;font-size:1.0625rem}
+
+/* dungeon */
+.dungeon{background:var(--navy);padding-block:clamp(4.5rem,9vw,8rem)}
+.dungeon .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.dungeon p{margin-top:1rem;max-width:30rem}
+.dungeon img{width:100%;height:auto;border:3px solid var(--gold);border-radius:18px}
+
+/* kingdom */
+.kingdom{background:var(--navy)}
+.kingdom .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1rem clamp(2rem,5vw,4.5rem);align-items:end;padding-bottom:clamp(2rem,4vw,3.25rem)}
+.kingdom img{width:100%;height:auto;border-top:4px solid var(--gold)}
+
+/* end */
+footer{background:var(--navy);border-top:4px solid var(--gold);padding-block:clamp(3rem,6vw,5rem) 2rem}
+.follow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem 3rem}
+.follow ul{display:flex;flex-wrap:wrap;gap:.7rem;padding:0;list-style:none}
+.follow li a{display:block;padding:.65rem 1.25rem;border:2px solid var(--gold);border-radius:.8rem;font-weight:800;text-decoration:none}
+.follow li a:hover{background:var(--gold);color:var(--navy)}
+.small{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid #3c4a78;font-size:1rem}
+.small span{flex:1 1 18rem;max-width:30rem;margin-right:auto}
+
+@media(max-width:1000px){.hud{flex-direction:column;gap:.2rem}.hud p{padding:.35rem 1rem}}
+@media(max-width:760px){
+ .top nav a:not(:last-child){display:none}
+ .say{position:relative;top:0;padding:1.2rem 1.25rem 0}
+ .say p{font-size:1.125rem}
+ .mark svg{height:2.7rem}
+ .scene{aspect-ratio:auto;height:25rem;margin-top:-1.5rem}
+ .hud{bottom:.8rem;width:calc(100% - 1.5rem);max-width:24rem}
+ .hud p{min-width:0}.hud fieldset{width:100%}.hud label{padding:.6rem .4rem;text-align:center}.hud fieldset div{flex:1}
+ .classes{grid-template-columns:1fr;gap:2.5rem}
+ .dungeon .wrap{grid-template-columns:1fr}
+ .kingdom .wrap{grid-template-columns:1fr}
+ .kingdom img{height:20rem;object-fit:cover;object-position:52% 50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tint,.hero,.mark{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+ <div class="tint s"></div><div class="tint p"></div>
+ <div class="top wrap">
+  <a class="mark" href="./" aria-label="Due’s Games, home"><svg viewBox="195 548 686 316" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="401" y1="548" x2="648" y2="864"><stop offset="0" stop-color="#e0108a"/><stop offset=".45" stop-color="#c0006e"/><stop offset="1" stop-color="#85005a"/></linearGradient></defs><path class="ink" d="M740.0 861.0C736.0 860.6 729.5 859.0 725.2 857.3C716.8 854.0 715.3 850.4 719.2 842.7C722.7 835.7 725.5 835.0 735.2 838.6C744.5 842.1 751.4 842.7 755.0 840.2C758.6 837.8 756.2 834.6 749.4 832.5C738.7 829.2 735.5 828.1 732.8 826.8C717.5 819.3 717.9 799.3 733.5 791.3C742.7 786.5 757.4 785.8 771.2 789.3C780.6 791.8 782.7 795.2 779.1 802.4C775.6 809.5 773.4 810.2 764.2 807.3C752.7 803.7 744.7 804.7 745.9 809.5C746.3 811.3 747.5 811.8 758.7 815.5C776.0 821.1 780.9 825.8 780.8 836.8C780.7 854.1 765.3 863.2 740.0 861.0ZM336.5 860.6C320.1 858.1 306.9 848.7 303.0 836.7C292.9 805.6 321.1 782.8 363.3 787.8C379.6 789.7 383.3 793.1 378.9 802.2C376.3 807.4 374.1 808.4 367.5 807.0C357.5 804.9 345.1 804.8 339.7 806.7C324.7 811.9 322.9 832.5 336.8 839.2C345.3 843.2 360.1 842.2 361.7 837.5C362.7 834.3 361.6 832.3 358.8 832.1C348.1 831.4 346.5 831.0 345.2 828.5C344.1 826.3 344.2 820.9 345.4 818.3C347.2 814.7 346.4 814.8 364.2 814.8C383.0 814.8 383.6 815.0 384.8 819.1C386.5 824.7 386.1 843.5 384.3 847.8C382.0 853.0 372.9 857.9 361.7 859.8C356.0 860.8 340.8 861.3 336.5 860.6ZM407.0 859.7C404.3 859.0 402.8 857.1 402.8 854.1C402.8 851.7 404.8 847.6 419.2 820.3C432.8 794.7 435.3 790.7 438.2 789.1C439.4 788.4 453.3 788.0 455.6 788.6C458.8 789.5 460.0 791.3 471.1 811.8C480.2 828.8 482.7 833.3 484.7 837.0C491.1 848.9 492.2 851.3 492.2 854.0C492.2 859.3 491.0 859.8 479.8 859.8C468.2 859.8 467.9 859.7 463.9 851.5C461.6 846.5 462.9 846.9 446.8 847.1C431.5 847.4 433.0 846.9 430.3 852.3C426.8 859.4 426.0 859.8 415.7 859.9C411.5 859.9 407.7 859.8 407.0 859.7ZM519.6 859.7C513.0 858.5 512.6 855.0 513.8 814.7C514.7 787.9 514.5 788.2 528.0 788.4C537.0 788.5 534.6 786.7 551.6 806.2C555.6 810.8 559.3 814.7 559.8 814.9C561.8 815.9 561.8 815.9 577.8 797.2C585.9 787.7 584.8 788.3 593.5 788.3C605.5 788.3 607.1 789.5 607.7 798.3C608.1 804.7 608.8 852.0 608.5 853.8C608.2 855.7 606.3 858.3 604.5 859.2C602.9 860.0 591.2 860.1 588.8 859.4C583.9 857.9 583.5 856.5 583.1 838.2C582.7 824.1 582.8 824.2 575.4 833.8C566.2 845.6 564.1 847.6 560.5 847.9C557.1 848.2 555.7 846.9 546.6 834.9C538.3 824.1 538.5 823.9 538.2 842.3C537.9 856.8 537.6 857.8 533.1 859.3C531.6 859.8 521.8 860.1 519.6 859.7ZM643.2 859.7C637.1 859.3 635.7 858.0 635.3 852.2C634.7 845.1 635.1 793.7 635.7 792.5C636.4 791.2 638.4 789.4 639.9 788.8C641.8 788.0 690.4 788.1 692.2 789.0C695.1 790.3 696.2 793.2 695.9 798.5C695.5 805.6 695.3 805.6 676.7 806.0C660.0 806.4 660.3 806.3 660.3 810.5C660.3 814.4 660.3 814.4 674.0 814.7C686.5 815.0 687.8 815.1 689.1 816.7C691.3 819.2 691.3 826.1 689.1 828.7C687.3 830.8 687.4 830.8 674.1 831.0C660.5 831.2 661.0 831.1 660.3 833.8C659.8 835.7 660.4 837.5 661.7 838.3C663.2 839.2 665.5 839.4 680.9 839.6C695.9 839.9 695.2 839.7 697.4 842.6C700.2 846.1 699.2 856.0 695.8 858.6C694.6 859.5 694.6 859.5 684.5 859.7C671.6 860.0 647.5 860.0 643.2 859.7ZM451.6 828.6C453.6 827.9 453.5 826.8 450.8 821.4C447.6 814.7 446.9 814.7 443.6 821.7C441.5 826.3 441.5 828.2 443.8 828.8C445.1 829.1 450.6 829.0 451.6 828.6ZM781.0 777.1C740.5 773.4 717.9 763.9 717.1 750.3C716.8 744.9 721.1 734.6 728.8 722.7C734.3 714.1 740.3 713.3 753.0 719.5C768.4 726.9 777.3 729.8 787.5 730.5C798.7 731.4 805.4 724.9 799.1 719.4C796.6 717.1 792.0 715.5 775.8 711.0C743.0 702.0 731.1 691.9 728.1 670.5C724.2 643.0 741.0 620.0 771.7 610.5C799.6 601.9 848.5 606.5 867.9 619.6C875.9 625.0 877.7 632.1 873.1 641.1C865.4 656.4 860.8 661.2 853.5 661.6C849.9 661.8 847.9 661.3 837.4 657.4C822.5 651.9 817.3 650.4 810.0 649.7C797.1 648.4 789.8 653.5 794.6 660.2C796.7 663.1 800.6 664.8 811.6 667.5C845.3 675.7 856.8 680.5 865.9 689.7C884.8 708.8 880.4 742.7 856.7 760.4C839.5 773.3 810.0 779.8 781.0 777.1ZM476.2 776.5C449.5 772.8 430.8 760.7 420.7 740.5C414.0 727.1 412.7 715.8 415.7 695.5C417.6 682.0 417.7 680.8 418.0 656.3C418.3 632.3 418.3 631.7 419.9 629.1C421.1 627.0 421.8 626.6 437.2 620.0C444.9 616.7 452.1 613.5 453.3 613.0C465.2 607.7 469.2 607.3 473.4 611.3C476.9 614.5 477.0 615.6 477.0 651.2C477.0 677.4 477.5 703.8 478.0 706.8C480.2 720.5 496.4 724.4 504.0 713.1C507.5 707.9 507.5 707.4 508.0 668.2C508.5 630.5 508.4 631.2 511.7 628.1C515.7 624.5 552.0 608.6 556.5 608.5C559.9 608.5 563.9 611.4 565.2 614.9C566.8 619.0 566.2 643.8 564.3 656.8C562.4 669.7 561.9 674.9 562.7 676.0C563.0 676.6 563.5 675.5 564.2 672.2C572.3 633.4 604.5 606.3 642.5 606.3C658.4 606.3 667.0 607.9 677.3 612.5C700.7 623.0 716.2 643.4 720.6 669.3C721.5 674.5 721.5 695.9 720.6 698.8C719.4 702.6 716.6 704.5 711.2 705.0C709.5 705.2 689.0 705.5 665.6 705.6C618.3 705.9 621.7 705.7 621.7 708.0C621.7 710.2 628.4 719.0 632.5 722.1C644.0 730.8 658.3 731.2 682.6 723.5C698.2 718.6 702.0 718.5 706.7 722.6C711.5 726.9 711.7 733.1 707.5 746.4C702.5 762.0 695.4 767.6 674.1 773.1C658.1 777.2 635.8 777.5 622.2 773.8C593.3 765.9 573.8 744.6 565.5 711.8C562.0 697.9 561.8 698.0 561.3 712.7C560.8 729.2 557.3 739.1 547.7 751.0C532.7 769.9 503.7 780.2 476.2 776.5ZM203.5 774.7C202.1 774.2 199.8 771.7 199.4 770.3C198.8 768.1 199.2 766.3 209.5 731.7C214.7 714.3 214.7 714.1 216.1 709.5C216.7 707.3 218.5 701.4 219.9 696.5C227.6 670.5 228.0 669.2 227.4 666.0C226.9 663.8 224.1 652.9 221.8 644.8C214.3 617.8 213.1 612.5 214.3 611.4C216.0 609.7 217.7 610.7 234.3 623.7C240.8 628.7 251.8 637.2 263.3 646.0C268.0 649.6 268.2 649.7 278.7 658.2C291.9 668.9 291.9 668.8 283.2 680.2C281.0 682.9 278.2 686.6 276.9 688.3C274.8 691.0 265.2 703.3 255.1 716.3C243.3 731.4 243.6 730.9 245.7 732.4C247.2 733.5 248.2 733.1 277.3 717.8C281.1 715.9 291.3 710.5 300.0 706.0C308.7 701.5 319.4 695.9 323.7 693.7C328.0 691.4 336.8 686.8 343.3 683.4C366.6 671.3 367.3 670.8 365.4 666.6C364.4 664.3 362.7 663.2 348.5 655.5C345.2 653.7 340.9 651.4 339.0 650.3C331.8 646.4 307.8 633.4 298.0 628.1C292.4 625.1 285.4 621.3 282.5 619.7C279.6 618.1 275.7 616.0 273.8 615.0C272.0 614.0 269.1 612.5 267.3 611.5C262.2 608.7 250.1 602.1 246.0 599.8C243.9 598.7 237.7 595.3 232.2 592.3C226.7 589.2 218.9 585.0 214.9 582.8C206.9 578.4 204.9 577.1 203.9 575.4C202.5 572.9 203.3 569.6 205.6 568.5C209.4 566.7 318.6 566.9 327.8 568.7C380.5 578.9 413.1 624.1 409.0 681.5C405.6 730.1 369.0 770.0 323.8 774.4C319.0 774.8 204.9 775.1 203.5 774.7ZM670.2 670.9C673.0 668.7 666.2 657.2 659.0 652.3C651.0 646.9 638.6 647.1 630.3 652.7C622.4 658.1 616.1 670.1 620.8 671.2C624.6 672.0 669.0 671.8 670.2 670.9ZM717.2 630.1C713.7 628.4 714.4 630.1 703.1 593.7C698.0 577.2 702.9 563.7 716.8 555.6C731.6 546.9 752.3 555.3 758.2 572.4C761.7 582.4 759.0 587.7 736.9 614.2C735.9 615.3 733.4 618.3 731.3 620.8C723.1 630.8 721.0 632.2 717.2 630.1Z" fill="currentColor"/></svg></a>
+  <nav aria-label="Main"><a href="#heroes">Heroes</a><a href="#dungeon">Dungeon</a><a href="#kingdom">Kingdom</a><a href="#follow">Follow us</a></nav>
+ </div>
+ <div class="say">
+  <h1>Two towers. One steel ball.</h1>
+  <p>X-Archer is our first mobile game, and it is coming soon. Try a shot while you wait.</p>
+ </div>
+ <div class="scene" id="scene" tabindex="0" role="application" aria-label="Playable scene. Press Enter to shoot an arrow at the steel ball.">
+  <div class="stage" id="stage">
+   <img class="bg" src="arena.webp" alt="" width="2560" height="1152">
+   <img class="a" src="archer.webp" alt="" width="142" height="240">
+   <img class="g" src="gladiator.webp" alt="" width="118" height="251">
+   <canvas id="cv"></canvas>
+  </div>
+  <div class="hud" id="hud">
+   <p id="msg" role="status">Drag back and let go to shoot</p>
+   <fieldset><legend>Arena</legend>
+    <div><input type="radio" name="w" id="w0" value="land" checked><label for="w0">Land</label></div>
+    <div><input type="radio" name="w" id="w1" value="sea"><label for="w1">Underwater</label></div>
+    <div><input type="radio" name="w" id="w2" value="space"><label for="w2">Space</label></div>
+   </fieldset>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="rules" id="heroes">
+  <div class="wrap">
+   <h2>Pick who stands on your tower</h2>
+   <p class="lead">You and your rival shoot at the same ball. Each hit drives it toward the other tower. Three classes shoot in three different ways.</p>
+   <div class="classes">
+    <div>
+     <ul class="faces"><li style="--x:0%;--y:0%"><span>Ice Archer</span></li><li style="--x:33.333%;--y:0%"><span>Ranger</span></li><li style="--x:66.666%;--y:0%"><span>Shadow Archer</span></li><li style="--x:100%;--y:0%"><span>Polar Archer</span></li></ul>
+     <h3>Archers</h3><p>Quick, shallow shots. You fire often, but you have to be precise.</p>
+    </div>
+    <div>
+     <ul class="faces"><li style="--x:0%;--y:50%"><span>Iron Gladiator</span></li><li style="--x:33.333%;--y:50%"><span>Flame Gladiator</span></li><li style="--x:66.666%;--y:50%"><span>Brave Gladiator</span></li><li style="--x:100%;--y:50%"><span>Sun Gladiator</span></li></ul>
+     <h3>Gladiators</h3><p>Slow, high axe throws. When one lands, the ball really moves.</p>
+    </div>
+    <div>
+     <ul class="faces"><li style="--x:0%;--y:100%"><span>Storm Mage</span></li><li style="--x:33.333%;--y:100%"><span>Mystic Mage</span></li><li style="--x:66.666%;--y:100%"><span>Frost Mage</span></li><li style="--x:100%;--y:100%"><span>Grove Mage</span></li></ul>
+     <h3>Mages</h3><p>The fastest and straightest shot of the three.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="dungeon" id="dungeon">
+  <div class="wrap">
+   <div><h2>No rival around? Go to the dungeon</h2>
+   <p>Take one hero and hold your tower alone. Goblins come in waves, and at the end of each chapter a boss is waiting.</p></div>
+   <img src="dungeon.webp" alt="A goblin on a wolf, a goblin shaman and a huge stone troll in front of a castle at sunset" width="860" height="740" loading="lazy">
+  </div>
+ </section>
+ <section class="kingdom" id="kingdom">
+  <div class="wrap"><h2>Between fights, a kingdom to run</h2>
+  <p>Upgrade the castle, forge better bows and axes at the smithy, and meet your guild. Everything you earn in a match comes back here.</p></div>
+  <img src="town.webp" alt="The player's round village seen from above, with a castle, a smithy, a market and an arena" width="2060" height="930" loading="lazy">
+ </section>
+</main>
+<footer id="follow">
+ <div class="wrap">
+  <div class="follow">
+   <h2>See X-Archer first</h2>
+   <ul>
+    <li><a href="https://www.instagram.com/duesgames/">Instagram</a></li>
+    <li><a href="https://www.tiktok.com/@duesgames">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@duesgames">YouTube</a></li>
+    <li><a href="https://x.com/duesgames">X</a></li>
+   </ul>
+  </div>
+  <div class="small"><div class="foot"><svg viewBox="195 548 686 316" aria-hidden="true"><path d="M740.0 861.0C736.0 860.6 729.5 859.0 725.2 857.3C716.8 854.0 715.3 850.4 719.2 842.7C722.7 835.7 725.5 835.0 735.2 838.6C744.5 842.1 751.4 842.7 755.0 840.2C758.6 837.8 756.2 834.6 749.4 832.5C738.7 829.2 735.5 828.1 732.8 826.8C717.5 819.3 717.9 799.3 733.5 791.3C742.7 786.5 757.4 785.8 771.2 789.3C780.6 791.8 782.7 795.2 779.1 802.4C775.6 809.5 773.4 810.2 764.2 807.3C752.7 803.7 744.7 804.7 745.9 809.5C746.3 811.3 747.5 811.8 758.7 815.5C776.0 821.1 780.9 825.8 780.8 836.8C780.7 854.1 765.3 863.2 740.0 861.0ZM336.5 860.6C320.1 858.1 306.9 848.7 303.0 836.7C292.9 805.6 321.1 782.8 363.3 787.8C379.6 789.7 383.3 793.1 378.9 802.2C376.3 807.4 374.1 808.4 367.5 807.0C357.5 804.9 345.1 804.8 339.7 806.7C324.7 811.9 322.9 832.5 336.8 839.2C345.3 843.2 360.1 842.2 361.7 837.5C362.7 834.3 361.6 832.3 358.8 832.1C348.1 831.4 346.5 831.0 345.2 828.5C344.1 826.3 344.2 820.9 345.4 818.3C347.2 814.7 346.4 814.8 364.2 814.8C383.0 814.8 383.6 815.0 384.8 819.1C386.5 824.7 386.1 843.5 384.3 847.8C382.0 853.0 372.9 857.9 361.7 859.8C356.0 860.8 340.8 861.3 336.5 860.6ZM407.0 859.7C404.3 859.0 402.8 857.1 402.8 854.1C402.8 851.7 404.8 847.6 419.2 820.3C432.8 794.7 435.3 790.7 438.2 789.1C439.4 788.4 453.3 788.0 455.6 788.6C458.8 789.5 460.0 791.3 471.1 811.8C480.2 828.8 482.7 833.3 484.7 837.0C491.1 848.9 492.2 851.3 492.2 854.0C492.2 859.3 491.0 859.8 479.8 859.8C468.2 859.8 467.9 859.7 463.9 851.5C461.6 846.5 462.9 846.9 446.8 847.1C431.5 847.4 433.0 846.9 430.3 852.3C426.8 859.4 426.0 859.8 415.7 859.9C411.5 859.9 407.7 859.8 407.0 859.7ZM519.6 859.7C513.0 858.5 512.6 855.0 513.8 814.7C514.7 787.9 514.5 788.2 528.0 788.4C537.0 788.5 534.6 786.7 551.6 806.2C555.6 810.8 559.3 814.7 559.8 814.9C561.8 815.9 561.8 815.9 577.8 797.2C585.9 787.7 584.8 788.3 593.5 788.3C605.5 788.3 607.1 789.5 607.7 798.3C608.1 804.7 608.8 852.0 608.5 853.8C608.2 855.7 606.3 858.3 604.5 859.2C602.9 860.0 591.2 860.1 588.8 859.4C583.9 857.9 583.5 856.5 583.1 838.2C582.7 824.1 582.8 824.2 575.4 833.8C566.2 845.6 564.1 847.6 560.5 847.9C557.1 848.2 555.7 846.9 546.6 834.9C538.3 824.1 538.5 823.9 538.2 842.3C537.9 856.8 537.6 857.8 533.1 859.3C531.6 859.8 521.8 860.1 519.6 859.7ZM643.2 859.7C637.1 859.3 635.7 858.0 635.3 852.2C634.7 845.1 635.1 793.7 635.7 792.5C636.4 791.2 638.4 789.4 639.9 788.8C641.8 788.0 690.4 788.1 692.2 789.0C695.1 790.3 696.2 793.2 695.9 798.5C695.5 805.6 695.3 805.6 676.7 806.0C660.0 806.4 660.3 806.3 660.3 810.5C660.3 814.4 660.3 814.4 674.0 814.7C686.5 815.0 687.8 815.1 689.1 816.7C691.3 819.2 691.3 826.1 689.1 828.7C687.3 830.8 687.4 830.8 674.1 831.0C660.5 831.2 661.0 831.1 660.3 833.8C659.8 835.7 660.4 837.5 661.7 838.3C663.2 839.2 665.5 839.4 680.9 839.6C695.9 839.9 695.2 839.7 697.4 842.6C700.2 846.1 699.2 856.0 695.8 858.6C694.6 859.5 694.6 859.5 684.5 859.7C671.6 860.0 647.5 860.0 643.2 859.7ZM451.6 828.6C453.6 827.9 453.5 826.8 450.8 821.4C447.6 814.7 446.9 814.7 443.6 821.7C441.5 826.3 441.5 828.2 443.8 828.8C445.1 829.1 450.6 829.0 451.6 828.6ZM781.0 777.1C740.5 773.4 717.9 763.9 717.1 750.3C716.8 744.9 721.1 734.6 728.8 722.7C734.3 714.1 740.3 713.3 753.0 719.5C768.4 726.9 777.3 729.8 787.5 730.5C798.7 731.4 805.4 724.9 799.1 719.4C796.6 717.1 792.0 715.5 775.8 711.0C743.0 702.0 731.1 691.9 728.1 670.5C724.2 643.0 741.0 620.0 771.7 610.5C799.6 601.9 848.5 606.5 867.9 619.6C875.9 625.0 877.7 632.1 873.1 641.1C865.4 656.4 860.8 661.2 853.5 661.6C849.9 661.8 847.9 661.3 837.4 657.4C822.5 651.9 817.3 650.4 810.0 649.7C797.1 648.4 789.8 653.5 794.6 660.2C796.7 663.1 800.6 664.8 811.6 667.5C845.3 675.7 856.8 680.5 865.9 689.7C884.8 708.8 880.4 742.7 856.7 760.4C839.5 773.3 810.0 779.8 781.0 777.1ZM476.2 776.5C449.5 772.8 430.8 760.7 420.7 740.5C414.0 727.1 412.7 715.8 415.7 695.5C417.6 682.0 417.7 680.8 418.0 656.3C418.3 632.3 418.3 631.7 419.9 629.1C421.1 627.0 421.8 626.6 437.2 620.0C444.9 616.7 452.1 613.5 453.3 613.0C465.2 607.7 469.2 607.3 473.4 611.3C476.9 614.5 477.0 615.6 477.0 651.2C477.0 677.4 477.5 703.8 478.0 706.8C480.2 720.5 496.4 724.4 504.0 713.1C507.5 707.9 507.5 707.4 508.0 668.2C508.5 630.5 508.4 631.2 511.7 628.1C515.7 624.5 552.0 608.6 556.5 608.5C559.9 608.5 563.9 611.4 565.2 614.9C566.8 619.0 566.2 643.8 564.3 656.8C562.4 669.7 561.9 674.9 562.7 676.0C563.0 676.6 563.5 675.5 564.2 672.2C572.3 633.4 604.5 606.3 642.5 606.3C658.4 606.3 667.0 607.9 677.3 612.5C700.7 623.0 716.2 643.4 720.6 669.3C721.5 674.5 721.5 695.9 720.6 698.8C719.4 702.6 716.6 704.5 711.2 705.0C709.5 705.2 689.0 705.5 665.6 705.6C618.3 705.9 621.7 705.7 621.7 708.0C621.7 710.2 628.4 719.0 632.5 722.1C644.0 730.8 658.3 731.2 682.6 723.5C698.2 718.6 702.0 718.5 706.7 722.6C711.5 726.9 711.7 733.1 707.5 746.4C702.5 762.0 695.4 767.6 674.1 773.1C658.1 777.2 635.8 777.5 622.2 773.8C593.3 765.9 573.8 744.6 565.5 711.8C562.0 697.9 561.8 698.0 561.3 712.7C560.8 729.2 557.3 739.1 547.7 751.0C532.7 769.9 503.7 780.2 476.2 776.5ZM203.5 774.7C202.1 774.2 199.8 771.7 199.4 770.3C198.8 768.1 199.2 766.3 209.5 731.7C214.7 714.3 214.7 714.1 216.1 709.5C216.7 707.3 218.5 701.4 219.9 696.5C227.6 670.5 228.0 669.2 227.4 666.0C226.9 663.8 224.1 652.9 221.8 644.8C214.3 617.8 213.1 612.5 214.3 611.4C216.0 609.7 217.7 610.7 234.3 623.7C240.8 628.7 251.8 637.2 263.3 646.0C268.0 649.6 268.2 649.7 278.7 658.2C291.9 668.9 291.9 668.8 283.2 680.2C281.0 682.9 278.2 686.6 276.9 688.3C274.8 691.0 265.2 703.3 255.1 716.3C243.3 731.4 243.6 730.9 245.7 732.4C247.2 733.5 248.2 733.1 277.3 717.8C281.1 715.9 291.3 710.5 300.0 706.0C308.7 701.5 319.4 695.9 323.7 693.7C328.0 691.4 336.8 686.8 343.3 683.4C366.6 671.3 367.3 670.8 365.4 666.6C364.4 664.3 362.7 663.2 348.5 655.5C345.2 653.7 340.9 651.4 339.0 650.3C331.8 646.4 307.8 633.4 298.0 628.1C292.4 625.1 285.4 621.3 282.5 619.7C279.6 618.1 275.7 616.0 273.8 615.0C272.0 614.0 269.1 612.5 267.3 611.5C262.2 608.7 250.1 602.1 246.0 599.8C243.9 598.7 237.7 595.3 232.2 592.3C226.7 589.2 218.9 585.0 214.9 582.8C206.9 578.4 204.9 577.1 203.9 575.4C202.5 572.9 203.3 569.6 205.6 568.5C209.4 566.7 318.6 566.9 327.8 568.7C380.5 578.9 413.1 624.1 409.0 681.5C405.6 730.1 369.0 770.0 323.8 774.4C319.0 774.8 204.9 775.1 203.5 774.7ZM670.2 670.9C673.0 668.7 666.2 657.2 659.0 652.3C651.0 646.9 638.6 647.1 630.3 652.7C622.4 658.1 616.1 670.1 620.8 671.2C624.6 672.0 669.0 671.8 670.2 670.9ZM717.2 630.1C713.7 628.4 714.4 630.1 703.1 593.7C698.0 577.2 702.9 563.7 716.8 555.6C731.6 546.9 752.3 555.3 758.2 572.4C761.7 582.4 759.0 587.7 736.9 614.2C735.9 615.3 733.4 618.3 731.3 620.8C723.1 630.8 721.0 632.2 717.2 630.1Z" fill="currentColor"/></svg></div><span>© 2026 Due’s Games. X-Archer is still in development, so details may change.</span><a href="mailto:info@duesgames.com">info@duesgames.com</a><a href="privacy.html">Privacy policy</a></div>
+ </div>
+</footer>
+<script>
+(function(){
+var hero=document.getElementById('hero'),scene=document.getElementById('scene'),stage=document.getElementById('stage'),cv=document.getElementById('cv'),
+ c=cv.getContext('2d'),msg=document.getElementById('msg'),hud=document.getElementById('hud'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ W={land:{g:430,d:0,b:1.1},sea:{g:70,d:1.15,b:2.1},space:{g:0,d:0,b:.3}},w=W.land,
+ BOW={x:92,y:222},VMAX=860,R=37,k=1,goal=1130,home=640,ball,arrow=null,axe=null,sparks=[],drag=null,cool=0,foe=0,played=false,over=0,last=0,seen=true,clock=0;
+var ballImg=new Image();ballImg.onload=function(){draw()};ballImg.src='ball.webp';
+function reset(){ball={x:home,y:338,vx:0,vy:0,a:0};arrow=axe=null;over=0}
+function size(){var r=stage.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;k=cv.width/1280;
+ var vis=Math.min(1280,scene.clientWidth/r.width*1280);home=Math.round(vis*.5)+(vis<1200?40:0);goal=vis<1200?vis-46:1130;reset();draw()}
+function tell(t){if(msg.textContent!==t)msg.textContent=t}
+function step(p,dt){var f=Math.exp(-w.d*dt);p.vx*=f;p.vy=p.vy*f+w.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+function shoot(vx,vy){if(cool>0||over||arrow)return;arrow={x:BOW.x,y:BOW.y,vx:vx,vy:vy};cool=.5;if(!played){played=true;foe=2.6}}
+function solve(tx,ty){var best=1e9,o=null;for(var a=-70;a<=60;a+=.5){var r=a*Math.PI/180,p={x:BOW.x,y:BOW.y,vx:Math.cos(r)*800,vy:Math.sin(r)*800};
+ for(var i=0;i<150&&p.x<tx+20&&p.y<620;i++){step(p,.016);var e=Math.hypot(p.x-tx,p.y-ty);if(e<best-.5){best=e;o=[Math.cos(r)*800,Math.sin(r)*800]}}}return o}
+function boom(x,y,col){for(var i=0;i<(still?0:14);i++){var a=Math.random()*6.28,s=60+Math.random()*190;sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.45,c:col})}}
+function tick(dt){
+ clock+=dt;cool-=dt;
+ if(over){over-=dt;if(over<=0){reset();tell('Drag back and let go to shoot')}}
+ if(arrow){step(arrow,dt);
+  if(!over&&Math.hypot(arrow.x-ball.x,arrow.y-ball.y)<R+6){ball.vx+=205;ball.vy+=(ball.y-arrow.y)*1.4;boom(arrow.x,arrow.y,'#fff4d6');arrow=null;tell('Hit! Push it past the far tower')}
+  else if(arrow.y>560||arrow.x>1320||arrow.y<-400){if(!over)tell(arrow.x<ball.x?'Too short':'Missed. Aim again');arrow=null}}
+ if(played&&!over){foe-=dt;if(foe<=0&&!axe){foe=3.4;var s=goal+60;axe={x0:s,y0:235,x1:ball.x+R*.6,y1:ball.y,t:0}}}
+ if(axe){axe.t+=dt/.95;var q=Math.min(1,axe.t);axe.x=axe.x0+(ball.x+R*.6-axe.x0)*q;axe.y=axe.y0+(ball.y-axe.y0)*q-Math.sin(q*Math.PI)*(w.g?95:10);
+  if(q>=1){if(!over){ball.vx-=150;boom(axe.x,axe.y,'#ff9b6b');tell('The gladiator hits back')}axe=null}}
+ ball.vx*=Math.exp(-w.b*dt);ball.vy+=(338-ball.y)*5*dt;ball.vy*=Math.exp(-2.4*dt);ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.a+=ball.vx*dt/R;
+ if(!over){if(ball.x>goal-R){over=2.6;boom(ball.x,ball.y,'#f6d88a');boom(ball.x,ball.y,'#fff4d6');tell('You win this one!')}
+  else if(ball.x<150){over=2.6;tell('He got you. Go again')}}
+ for(var i=sparks.length;i--;){var p=sparks[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;if(p.t<=0)sparks.splice(i,1)}
+}
+function draw(){
+ c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,1280,576);
+ var bob=still?0:Math.sin(clock*1.6)*3;
+ if(w.g>200){c.fillStyle='rgba(20,40,20,.28)';c.beginPath();c.ellipse(ball.x,470,34,6,0,0,7);c.fill()}
+ c.save();c.translate(ball.x,ball.y+bob);c.rotate(ball.a);if(ballImg.width)c.drawImage(ballImg,-41,-37,82,74);c.restore();
+ if(drag&&drag.p>.08){var p={x:BOW.x,y:BOW.y,vx:drag.vx,vy:drag.vy};for(var i=1;i<=30;i++){step(p,.022);if(i%2===0){c.globalAlpha=1-i/36;c.fillStyle='#fff';c.strokeStyle='#141b33';c.lineWidth=1.5;c.beginPath();c.arc(p.x,p.y,4.2,0,7);c.fill();c.stroke()}}c.globalAlpha=1}
+ if(arrow){c.save();c.translate(arrow.x,arrow.y);c.rotate(Math.atan2(arrow.vy,arrow.vx));c.lineCap='round';c.strokeStyle='#141b33';c.lineWidth=7;c.beginPath();c.moveTo(-40,0);c.lineTo(2,0);c.stroke();c.strokeStyle='#e9c27a';c.lineWidth=3.5;c.beginPath();c.moveTo(-40,0);c.lineTo(0,0);c.stroke();
+  c.fillStyle='#bfe6ff';c.strokeStyle='#141b33';c.lineWidth=2;c.beginPath();c.moveTo(15,0);c.lineTo(-2,-7);c.lineTo(2,0);c.lineTo(-2,7);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#3d6fd6';c.beginPath();c.moveTo(-32,0);c.lineTo(-44,-7);c.lineTo(-48,-7);c.lineTo(-41,0);c.lineTo(-48,7);c.lineTo(-44,7);c.closePath();c.fill();c.stroke();c.restore()}
+ if(axe&&axe.x){c.save();c.translate(axe.x,axe.y);c.rotate(-axe.t*15);c.lineCap='round';c.strokeStyle='#141b33';c.lineWidth=9;c.beginPath();c.moveTo(0,22);c.lineTo(0,-18);c.stroke();c.strokeStyle='#8a5530';c.lineWidth=5;c.stroke();
+  c.fillStyle='#d5dbe6';c.strokeStyle='#141b33';c.lineWidth=2.5;c.beginPath();c.moveTo(-2,-20);c.quadraticCurveTo(-12,-24,-19,-29);c.quadraticCurveTo(-27,-12,-19,3);c.quadraticCurveTo(-12,-4,-2,-7);c.closePath();c.fill();c.stroke();c.restore()}
+ sparks.forEach(function(p){c.globalAlpha=Math.max(0,p.t/.45);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,4,0,7);c.fill()});c.globalAlpha=1;
+}
+function loop(t){if(!seen){last=0;return}var dt=last?Math.min(.033,(t-last)/1000):.016;last=t;tick(dt);draw();requestAnimationFrame(loop)}
+function at(e){var r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1280,y:(e.clientY-r.top)/r.height*576}}
+scene.addEventListener('pointerdown',function(e){if(e.button||hud.contains(e.target))return;var p=at(e);drag={x:p.x,y:p.y,p:0,id:e.pointerId};try{scene.setPointerCapture(e.pointerId)}catch(_){}});
+scene.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var p=at(e),dx=drag.x-p.x,dy=drag.y-p.y,l=Math.hypot(dx,dy);drag.p=Math.min(1,l/150);if(l){drag.vx=dx/l*VMAX*(.35+.65*drag.p);drag.vy=dy/l*VMAX*(.35+.65*drag.p)}});
+scene.addEventListener('pointerup',function(e){if(!drag)return;var d=drag,p=at(e);drag=null;if(d.p>.08){if(d.vx>0)shoot(d.vx,d.vy);else tell('Drag away from the ball, then let go')}else{var s=solve(p.x,p.y);if(s)shoot(s[0],s[1])}});
+scene.addEventListener('pointercancel',function(){drag=null});
+scene.addEventListener('keydown',function(e){if(e.target===scene&&(e.key==='Enter'||e.key===' ')){e.preventDefault();var s=solve(ball.x-10,ball.y);if(s)shoot(s[0],s[1])}});
+[].forEach.call(document.querySelectorAll('input[name=w]'),function(i){i.checked=i.value==='land';i.addEventListener('change',function(){w=W[i.value];hero.className='hero '+(i.value==='land'?'':i.value);played=false;reset();
+ tell({land:'Gravity bends every shot',sea:'Water slows the arrow down',space:'No gravity. Arrows fly straight'}[i.value])})});
+new IntersectionObserver(function(x){var v=x[0].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(loop)}seen=v}).observe(scene);
+window.addEventListener('resize',size);size();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
