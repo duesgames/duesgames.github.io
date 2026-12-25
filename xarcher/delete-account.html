@@ -25,7 +25,7 @@ button.alt{background:#44474e}.msg{padding:.8em 1em;border-radius:8px;margin:12p
 <tr><td>Purchase, refund and monthly spending records, ad reward records</td><td>For the statutory retention periods (Turkish tax and commercial law)</td><td>Kept without personal data, with a random ID (accounting, refunds and fraud review)</td></tr>
 <tr><td>Gateway access logs (including IP)</td><td>Size-limited rotating files (at most 5 × 10 MB; a few days depending on traffic)</td><td>Deleted automatically when they rotate</td></tr>
 <tr><td>Application event log (no IP, may contain the first 8 characters of the account ID)</td><td>Planned to be at most 30 days</td><td>Deleted when the period ends</td></tr>
-<tr><td>Backups</td><td>Up to 100 days</td><td>A deleted account may remain in backups for up to 100 days; backups are used only for disaster recovery</td></tr>
+<tr><td>Backups (on our server and, encrypted, in Cloudflare R2)</td><td>Up to 100 days</td><td>A deleted account may remain in backups for up to 100 days; backups are used only for disaster recovery</td></tr>
 </tbody></table></div>
 <p>Full list of records and details: <a href="privacy.html">privacy policy</a> (sections 6 and 8).</p>
 <h2>1) Delete now with the code from the game</h2>
