@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; form-action 'self' https://api.duesgames.com; base-uri 'none'"><meta name="referrer" content="no-referrer"><title>X-Archer — Gizlilik Politikası</title><style>body{margin:0;background:#f6f4ef;color:#1d1d1f;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:12px 16px 48px}h1{font-size:1.55em;margin:.6em 0 .3em}h2{font-size:1.2em;margin:1.4em 0 .4em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+h3{font-size:1.05em;margin:1.1em 0 .3em}a{color:#0b57d0}blockquote{margin:0 0 1em;padding:.7em 1em;background:#fff3cd;border-left:4px solid #e0a800}blockquote p{margin:0}
+nav.top{font-size:.92em;padding:10px 0;border-bottom:1px solid #ddd;line-height:2}nav.top .brand{font-weight:800;margin-right:.4em}nav.top .lang{float:right;font-weight:700}
+.draft{background:#b3261e;color:#fff;padding:.7em 1em;border-radius:8px;margin:12px 0;font-weight:700}
+.tw{overflow-x:auto;margin:.5em 0 1em}table{border-collapse:collapse;width:100%;font-size:.93em;background:#fff}th,td{border:1px solid #ddd;padding:.35em .55em;text-align:left;vertical-align:top}
+th{background:#eceae4}td.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.sum td{font-weight:700}
+details{background:#fff;border:1px solid #ddd;border-radius:10px;padding:.4em .9em;margin:.6em 0}summary{cursor:pointer;font-weight:700;padding:.3em 0}
+form{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:12px 0 20px}label{display:block;margin:.6em 0 .2em;font-weight:600}
+input[type=text],input[type=email]{width:100%;box-sizing:border-box;padding:.6em;font-size:1em;border:1px solid #bbb;border-radius:6px}
+.check{font-weight:400;display:flex;gap:.5em;align-items:flex-start}button{margin-top:.9em;padding:.75em 1.2em;font-size:1em;font-weight:700;border:0;border-radius:8px;color:#fff;background:#b3261e;cursor:pointer}
+button.alt{background:#44474e}.msg{padding:.8em 1em;border-radius:8px;margin:12px 0;background:#e6f4ea;border:1px solid #34a853}.msg.err{background:#fce8e6;border-color:#d93025}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}small,.mut{color:#555}footer{margin-top:2.5em;border-top:1px solid #ddd;font-size:.9em;color:#555}</style></head><body><main>
+<nav class="top"><span class="brand">X-Archer</span> <strong>Gizlilik Politikası</strong> · <a href="kosullar.html">Kullanım Koşulları</a> · <a href="hesap-sil.html">Hesap silme</a> · <a href="olasiliklar.html">Sandık olasılıkları</a> <a class="lang" hreflang="en" href="privacy.html">English</a></nav>
+<h1>X-Archer Gizlilik Politikası</h1>
+<p>Yürürlük tarihi: 04.01.2027 · Metin sürümü 3.1</p>
+<h2>1. Veri sorumlusu ve iletişim</h2>
+<p>X-Archer (&quot;Oyun&quot;) Due&#39;s Games (&quot;biz&quot;) tarafından sunulur. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve AB Genel Veri Koruma Tüzüğü (GDPR) bakımından veri sorumlusu: Due&#39;s Games, Paşabahçe Mahallesi, Bağlaryolu Sokak No: 24, 34800 Beykoz/İstanbul, Türkiye. Gizlilikle ilgili her soru ve talep için: <a href="mailto:info@duesgames.com">info@duesgames.com</a>.</p>
+<h2>2. Kısaca</h2>
+<ul>
+<li>Oyunu oynatmak için gereken en az veriyi toplarız: rastgele bir hesap kimliği, seçtiğiniz oyuncu adı, oyun ilerlemeniz, maç ve sosyal kayıtlar.</li>
+<li>Gerçek adınızı, telefon numaranızı, konumunuzu, rehberinizi, fotoğraflarınızı veya cihaz donanım kimliğinizi (IMEI, Android kimliği) toplamayız. Konumla ilgili tek durum reklamdır: ödüllü video sunulan bir ekranı açtığınızda reklam ağı (Google AdMob) IP adresinizden yaklaşık konumunuzu çıkarabilir (Bölüm 3.6). Reklam kimliği yalnız ödüllü video sunulan bir ekranı açtığınızda ve gereken yerlerde izninizle reklam ağına gider (Bölüm 5).</li>
+<li>Verinizi satmayız.</li>
+<li>Hesabınızı oyunun içinden ya da web sayfamızdan (<a href="hesap-sil.html">/hesap-sil</a>) silebilirsiniz.</li>
+</ul>
+<h2>3. Hangi verileri neden işliyoruz</h2>
+<h3>3.1 Hesap ve giriş</h3>
+<ul>
+<li><strong>Hesap kimliği:</strong> ilk açılışta sunucunun ürettiği rastgele bir kimlik (UUID). Kullanıcı adı veya şifre yoktur; oyun sizin için otomatik bir hesap açar.</li>
+<li><strong>Cihaz sırrı ve oturum belirteci:</strong> bu cihazın hesabınıza yeniden girebilmesi için. Sunucuda yalnız tek yönlü özetleri (SHA-256) saklanır; oturum 30 gün geçerlidir.</li>
+<li><strong>Hesap aktarım kodu:</strong> hesabınızı yeni bir telefona ya da oyunun yeni kurulumuna taşımak için oyunda (Ayarlar → Hesap aktarımı) istediğinizde üretilen 12 karakterlik, tek kullanımlık kod. Sunucuda yalnız tek yönlü özeti saklanır, 15 dakika geçerlidir; kullanılan ya da süresi dolan kodun özeti en geç iki gün içinde silinir. Yanıt yolda kaybolursa aynı kod 3 dakika içinde aynı internet adresinden yeniden yazılabilsin diye adresin geri çevrilemeyen bir özeti kodun yanında tutulur ve onunla birlikte silinir. Kodla giren yeni cihaza ayrı bir cihaz sırrı verilir.</li>
+<li><strong>Koşul onayı:</strong> ilk kez bir ad ya da sohbet mesajı yazmadan önce Kullanım Koşulları&#39;nı kabul ettiğinizde, kabul ettiğiniz metin sürümü ve zamanı.</li>
+<li><strong>Google ile hesap bağlama (isteğe bağlı, oyunda açıldığında):</strong> Google&#39;ın verdiği benzersiz hesap tanımlayıcısı; hesabınızı başka bir cihaza taşımak için. Google&#39;ın giriş onayı e-posta adresinizi, adınızı ve fotoğrafınızı da içerebilir; sunucumuz bunları kullanmaz ve saklamaz.</li>
+</ul>
+<h3>3.2 Profil ve oyun verisi</h3>
+<ul>
+<li><strong>Oyuncu adı</strong> (sizin seçtiğiniz takma ad, en çok 16 karakter) ve <strong>arkadaş kodu</strong> (rastgele 8 karakter). Oyuncu adınız diğer oyunculara görünür (sıralama, maç, arkadaş ve lonca listeleri, keşif haritası). Lütfen gerçek adınızı kullanmayın. Adlar uygunsuz sözcük süzgecinden geçer.</li>
+<li><strong>Oyun ilerlemesi:</strong> kahramanlar, eşyalar, malzemeler, oyun içi paralar, kale, görevler, hesap seviyesi, zindan ilerlemesi ve yıldızlar, etkinlik puanları, oyun içi posta kutusundaki sistem mesajları ve ödüller.</li>
+<li><strong>Oyun içi ekonomi defteri ve sandık açılışları:</strong> her bakiye değişimi ve sandık sonucu. Hileyi ve hataları önlemek, destek taleplerini çözmek için.</li>
+</ul>
+<h3>3.3 Maç, eşleşme ve oyun kayıtları</h3>
+<ul>
+<li><strong>Maç sonuçları:</strong> rakibin hesap kimliği, sonuç, süre, kupa değişimi, kullanılan kahraman ve donanımın kopyası. Sıralama, ödül hesabı ve adil oyun denetimi için.</li>
+<li><strong>Eşleşme bilgisi:</strong> kupa, güç, uygulamanın ölçtüğü bağlantı gecikmesi (ms) ve seçilen sunucu bölgesi etiketi. Size yakın ve dengeli rakip bulmak için. Bu bir konum bilgisi değildir.</li>
+<li><strong>Zindan, internetsiz oyun, etkinlik ve sonsuz mod koşuları:</strong> sunucunun sonucu yeniden hesaplayabilmesi için oyun içi girdiler (atış açısı/gücü gibi). Ödüllerin hilesiz verildiğini doğrulamak için.</li>
+</ul>
+<h3>3.4 Sosyal özellikler ve kullanıcı içeriği</h3>
+<ul>
+<li><strong>Arkadaşlar:</strong> arkadaşlık istekleri, arkadaş listesi, arkadaş düelloları ve sonuçları.</li>
+<li><strong>Lonca:</strong> üyelik ve üyelik geçmişi, lonca adı, lonca etkinlik katılımı.</li>
+<li><strong>Lonca sohbet mesajları:</strong> sunucuda süzülür (uygunsuz sözcükler örtülür); her loncada son 200 mesaj tutulur, eskileri silinir.</li>
+<li><strong>Keşif haritası:</strong> köyünüzün oyun dünyası haritasındaki yeri (oyun içi koordinat; gerçek konumunuz değildir), köy seviyesi ve baskın sonuçları; diğer oyuncular köyünüzü ve oyuncu adınızı haritada görür.</li>
+<li><strong>Engelleme ve şikâyet kayıtları:</strong> kötüye kullanımı incelemek için şikâyet edilen adın veya mesajın sunucudaki kopyası (mesajda, adlar yazılmadan önceki en çok beş mesaj da) ve yöneticinin aldığı önlem (ör. ad sıfırlama, sohbet kısıtı).</li>
+</ul>
+<h3>3.5 Satın alma ve yaş bilgisi</h3>
+<ul>
+<li><strong>Satın alma:</strong> ürün kimliği, Google Play sipariş numarası, satın alma belirteci, durum (teslim, iade, iptal), verilen ürün ve fiyat bilgisi. Satın aldığınızı teslim etmek, iadeleri işlemek ve sahtekârlığı önlemek için. Kart ve ödeme bilgileriniz bize ulaşmaz; ödemeyi Google Play yürütür. Google Play&#39;e hesap kimliğinizin geri çevrilemeyen bir özeti gönderilir (satın almanın doğru hesaba gitmesi için).</li>
+<li><strong>Doğum yılı:</strong> ilk gerçek para alımında bir kez sorulur (yalnız yıl). Yaşa bağlı harcama korumalarını uygulamak için (Bölüm 10). Sonradan değiştirilemez; hesabı silince silinir.</li>
+<li><strong>Aylık harcama defteri:</strong> 18 yaşından küçük görünen hesaplarda aylık harcama sınırını uygulamak için alım tutarları ve iadeler.</li>
+</ul>
+<h3>3.6 Ödüllü reklamlar (oyunda etkinleştirildiğinde)</h3>
+<ul>
+<li>Reklam izlemek her zaman isteğe bağlıdır ve oyunu oynamanın şartı değildir.</li>
+<li><strong>Bizim sunucumuzda:</strong> reklam bileti, yerleşim, verilen ödül ve reklam ağının ödül doğrulama bildirimi (takma kullanıcı kimliğiyle). Ödülü bir kez ve doğru hesaba vermek, günlük sınırı uygulamak için.</li>
+<li><strong>Reklam ağında (Google AdMob):</strong> reklamı göstermek, ölçmek ve sahtekârlığı önlemek için reklam ağı cihazınızdan reklam kimliği ve benzeri cihaz kimlikleri, IP adresi, cihaz ve uygulama bilgisi, uygulama ve reklam etkileşimleri, kilitlenme ve tanılama bilgisi gibi verileri doğrudan toplar. IP adresinizden <strong>yaklaşık konumunuzu</strong> (ör. şehir ya da bölge) çıkarabilir; kesin konumunuzu almaz, uygulamanın konum izni yoktur. Biz bu konumu almayız ve saklamayız. Google Play&#39;deki Veri güvenliği bölümünde bunlar reklam, analiz ve sahtekârlığı önleme amacıyla &quot;paylaşılan&quot; veri olarak yazar. Bu toplama, oyun açılınca değil, ödüllü video sunulan bir ekranı (mağaza, günlük giriş takvimi, görevler, zindan sonucu) açtığınızda başlar; doğum yılınız kayıtlı değilse önce o sorulur. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre&#39;de (ve gereken diğer yerlerde) bunun için önce Google&#39;ın izin penceresiyle (User Messaging Platform) izninizi isteriz; seçiminizi oyunda <strong>Ayarlar → Gizlilik → Reklam gizlilik seçenekleri</strong> ile her zaman değiştirebilirsiniz. Doğum yılınıza göre 18 yaşından küçük görünen hesaplarda reklam istekleri &quot;reşit olmayan kullanıcı&quot; olarak işaretlenir (kişiselleştirilmiş reklam ve yetişkin içerikli reklam istenmez); 13 yaşından küçük görünen hesaplarda reklam hiç gösterilmez. Google bu verileri kendi politikasına göre işler: <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>, <a href="https://policies.google.com/technologies/partner-sites">Google iş ortaklarının uygulamalarından gelen veriyi nasıl kullanır</a>.</li>
+</ul>
+<h3>3.7 Tanılama ve kullanım istatistikleri (yalnız izin verirseniz)</h3>
+<ul>
+<li><strong>Rastgele kurulum kimliği:</strong> uygulamanın kendi ürettiği rastgele sayı; cihaz kimliği veya reklam kimliği değildir.</li>
+<li><strong>Oyun olayları:</strong> öğretici adımı, maç başlangıcı/bitişi/kopması (mod, harita, sonuç, süre), zindan sonucu, ikisinde de ortalama kare hızı ile grafik ayarı, satın alma ve reklam akışının sonucu. Serbest metin içermez. Oyunu dengelemek ve sorunları bulmak için.</li>
+<li><strong>Çökme raporları:</strong> hata türü, kısaltılmış hata iletisi ve yığın izi, uygulama sürümü ve paket türü (deneme/yayın), platform, telefon modeli ve işletim sistemi sürümü. Göndermeden önce e-posta, kimlik ve belirteç gibi kalıplar temizlenir.</li>
+<li><strong>Maç sonu ölçümü:</strong> çevrimiçi maç bitince ortalama kare hızı ile bağlantı gecikmesi ve kaybı; maç sunucusunun teşhis günlüğüne yazılır, hesabınızla ilişkilendirilmez.</li>
+<li>Oyun ilk açılışta bir kez sorar; siz izin verene kadar bu bölümdeki hiçbir şey toplanmaz ve gönderilmez. İzin vermemek oyunu kısıtlamaz. Kayıtlar yalnız kendi sunucumuza gider; oturum açıksa hesabınızla ilişkilendirilir. Kararınızı <strong>Ayarlar → Gizlilik</strong> anahtarından istediğiniz zaman değiştirebilirsiniz.</li>
+</ul>
+<h3>3.8 Teknik veriler</h3>
+<ul>
+<li><strong>IP adresi:</strong> bağlantıyı kurmak ve kötüye kullanıma karşı istek sınırı uygulamak için işlenir; oyun veritabanına yazılmaz. Sunucunun önündeki ağ geçidinin erişim günlüklerinde IP adresi, istenen adres ve uygulama/tarayıcı bilgisi kısa süre tutulur (Bölüm 6).</li>
+<li><strong>Uygulama sürümü ve platform:</strong> uyumluluk ve hata ayıklama için.</li>
+</ul>
+<h3>3.9 Web&#39;den silme talebi</h3>
+<ul>
+<li>Yazdığınız arkadaş kodu veya hesap kimliği ve isteğe bağlı olarak yazdığınız e-posta adresi. Talebi işlemek ve size sonucu bildirmek için.</li>
+</ul>
+<h3>3.10 Cihazınızda saklananlar</h3>
+<ul>
+<li>Hesap kimliği ve cihaz sırrı, ayarlar, ipucu ilerlemesi, gönderilmeyi bekleyen tanılama olayları, internetsiz oyun önbelleği. Uygulamayı kaldırınca silinir.</li>
+</ul>
+<h3>3.11 Toplamadıklarımız</h3>
+<ul>
+<li>Kesin ya da yaklaşık konum, rehber, fotoğraf, mikrofon, kamera, SMS, sağlık verisi, IMEI/Android kimliği, gerçek ad, telefon numarası, kart bilgisi. Bunları biz toplamayız; yaklaşık konumu yalnız reklam ağı IP adresinizden çıkarabilir (Bölüm 3.6). Uygulamanın Android sürümündeki izinler: İnternet ve ağ durumu, titreşim, maç sırasında ekranı ve bağlantıyı uyanık tutma, ön plan hizmeti, Google Play ödemesi ve (Android 13 ve üstünde, siz izin verirseniz) yalnız cihazda üretilen oyun bildirimleri ile telefon yeniden açılınca bunları geri kurma. Reklam ağının paketi ayrıca reklam kimliği (AD_ID), reklam ölçümü (Attribution) ve reklam konuları (Topics) izinlerini ekler.</li>
+</ul>
+<h2>4. Amaçlar ve hukuki dayanaklar</h2>
+<div class="tw"><table><thead><tr><th>Amaç</th><th>Veriler</th><th>Hukuki dayanak</th></tr></thead><tbody>
+<tr><td>Oyunu sunmak, hesabı ve ilerlemeyi saklamak, eşleşme, sosyal özellikler</td><td>Hesap, profil, ilerleme, maç, sosyal veriler</td><td>Sözleşmenin kurulması ve ifası — KVKK m.5/2-c, GDPR m.6/1-b</td></tr>
+<tr><td>Satın alma teslimi, iade ve muhasebe</td><td>Satın alma kayıtları</td><td>Sözleşmenin ifası ve hukuki yükümlülük — KVKK m.5/2-c ve ç, GDPR m.6/1-b ve c</td></tr>
+<tr><td>Yaşa bağlı harcama koruması</td><td>Doğum yılı, aylık harcama defteri</td><td>Hukuki yükümlülük ve meşru menfaat (küçükleri koruma) — KVKK m.5/2-ç ve f, GDPR m.6/1-c ve f</td></tr>
+<tr><td>Güvenlik, hile ve sahtekârlık önleme, moderasyon</td><td>Ekonomi defteri, maç girdileri, şikâyet ve engel kayıtları, IP (geçici)</td><td>Meşru menfaat — KVKK m.5/2-f, GDPR m.6/1-f</td></tr>
+<tr><td>Hata ayıklama ve oyun dengesi</td><td>Tanılama ve çökme kayıtları</td><td>Açık rıza — KVKK m.5/1, GDPR m.6/1-a; ilk açılışta sorulur, Ayarlar&#39;dan geri alınabilir</td></tr>
+<tr><td>Ödüllü reklam (etkinleştirildiğinde)</td><td>Reklam bileti, reklam ağının topladığı veriler</td><td>Reklamı izlemeyi seçmeniz (sözleşme); AEA/Birleşik Krallık/İsviçre&#39;de reklam kimliği ve çerez benzeri teknolojiler için açık rıza — KVKK m.5/1, GDPR m.6/1-a</td></tr>
+<tr><td>Silme ve diğer hak taleplerini yanıtlamak</td><td>Talep kaydı, isteğe bağlı e-posta</td><td>Hukuki yükümlülük — KVKK m.5/2-ç, GDPR m.6/1-c</td></tr>
+</tbody></table></div>
+<h2>5. Kimlerle paylaşıyoruz</h2>
+<ul>
+<li><strong>Diğer oyuncular:</strong> oyuncu adınız, kupa ve liginiz, hesap seviyeniz, lonca adınız, kahraman ve donanım görünümünüz, keşif köyünüz, lonca sohbetindeki mesajlarınız.</li>
+<li><strong>Barındırma sağlayıcısı (veri işleyen):</strong> sunucularımız Oracle Cloud Infrastructure üzerinde, Almanya (Avrupa Birliği, Frankfurt) bölgesinde çalışır. Sağlayıcı verileri yalnız bizim adımıza ve talimatımızla işler.</li>
+<li><strong>Google Play:</strong> uygulamanın dağıtımı, ödemeler (Google Play Faturalandırma) ve iade bildirimleri; Google ile hesap bağlama açıldığında kimlik doğrulama. Google bu verileri kendi gizlilik politikasına göre işler.</li>
+<li><strong>Google AdMob:</strong> yalnız ödüllü reklam etkinleştirildiğinde (Bölüm 3.6).</li>
+<li><strong>Oyun motoru:</strong> Oyun Unity motoruyla yapılmıştır. Motorun kendi teknik istatistikleri (ör. cihaz modeli, işletim sistemi, grafik birimi gibi hesabınızla ilişkilendirilmeyen donanım bilgisi) Unity Technologies&#39;e gidebilir; Unity&#39;nin reklam, analiz veya çökme raporlama hizmetlerini kullanmıyoruz.</li>
+<li><strong>Yasal zorunluluk:</strong> yetkili makamların hukuka uygun talepleri.</li>
+<li>Verinizi satmayız ve reklam hedeflemesi için kendi verimizi kimseye vermeyiz. Tanılama verisi yalnız kendi sunucumuza gider.</li>
+</ul>
+<h2>6. Ne kadar saklıyoruz</h2>
+<div class="tw"><table><thead><tr><th>Veri</th><th>Saklama süresi</th><th>Hesap silinince</th></tr></thead><tbody>
+<tr><td>Hesap, profil, oyuncu adı, arkadaş kodu, doğum yılı, ilerleme ve envanter</td><td>Hesap var olduğu sürece</td><td>Hemen silinir</td></tr>
+<tr><td>Cihaz sırları, bağlı giriş kimlikleri</td><td>Hesap var olduğu sürece</td><td>Hemen silinir</td></tr>
+<tr><td>Oturum belirteçleri</td><td>30 gün geçerli; süresi dolan veya iptal edilenler 90 gün sonra silinir</td><td>Hemen silinir</td></tr>
+<tr><td>İşlem tekrar kayıtları</td><td>30 gün</td><td>Hemen silinir</td></tr>
+<tr><td>Arkadaşlıklar, istekler, lonca üyeliği</td><td>Hesap var olduğu sürece</td><td>Hemen silinir (lonca lideriyseniz liderlik başka üyeye geçer; tek üyeyseniz lonca kapanır)</td></tr>
+<tr><td>Lonca sohbet mesajları</td><td>Lonca başına son 200 mesaj; lonca kapanırsa 30 gün sonra silinir</td><td>Mesajlarınız hemen silinir</td></tr>
+<tr><td>Engelleme ve şikâyet kayıtları, moderasyon işlemleri</td><td>Hesap var olduğu sürece</td><td>Kendi engellemeleriniz ve sonuçlanmış şikâyetleriniz silinir, incelenmeyi bekleyen şikâyetiniz adınız ve notunuz olmadan kalır; hakkınızdaki şikâyetlerde mesaj ve ad metni silinir, işlem kaydı takma kimlikle kalır</td></tr>
+<tr><td>Keşif köyü</td><td>Hesap var olduğu sürece</td><td>Hemen silinir</td></tr>
+<tr><td>Keşif denemeleri ve incelenmiş keşif şikâyetleri</td><td>60 gün (reddedilen denemelerin girdileri 7 gün)</td><td>Hemen silinir</td></tr>
+<tr><td>Tanılama ve çökme kayıtları</td><td>90 gün</td><td>Hesap bağı hemen kaldırılır, kayıt 90 günde silinir</td></tr>
+<tr><td>Web silme kodu</td><td>30 dakika</td><td>Hemen silinir</td></tr>
+<tr><td>Hesap aktarım kodu (yalnız özeti)</td><td>15 dakika geçerli, tek kullanımlık; en geç iki gün içinde silinir</td><td>Hemen silinir</td></tr>
+<tr><td>Kullanım Koşulları kabul kaydı (metin sürümü, zaman)</td><td>Hesap var olduğu sürece</td><td>Hemen silinir</td></tr>
+<tr><td>Web silme talebi</td><td>E-posta: talep işlendikten 30 gün sonra; talep kaydı: 365 gün</td><td>Silmenin yapıldığının kanıtı olarak kalır</td></tr>
+<tr><td>Maç, eşleşme, düello, zindan ve etkinlik kayıtları, ekonomi defteri, sandık açılışları, eşya geçmişi, denetim günlüğü</td><td>Bugün süre sınırı yok; en çok 2 yıla indirilmesi planlanıyor</td><td>Kişisel veri olmadan, artık kimseye bağlanamayan rastgele kimlikle kalır (rakiplerin sonuçları, sıralama ve hile incelemesi)</td></tr>
+<tr><td>Satın alma, iade ve aylık harcama kayıtları, reklam ödül kayıtları</td><td>Yasal saklama süreleri boyunca (Türk vergi ve ticaret mevzuatı)</td><td>Kişisel veri olmadan, rastgele kimlikle kalır (muhasebe, iade ve sahtekârlık incelemesi)</td></tr>
+<tr><td>Ağ geçidi erişim günlükleri (IP dahil)</td><td>Boyutla sınırlı dönen dosyalar (en çok 5 × 10 MB; yoğunluğa göre birkaç gün)</td><td>Süre dolunca kendiliğinden silinir</td></tr>
+<tr><td>Uygulama olay günlüğü (IP yok, hesap kimliğinin ilk 8 hanesi olabilir)</td><td>En çok 30 gün olması planlanıyor</td><td>Süre dolunca silinir</td></tr>
+<tr><td>Yedekler</td><td>En çok 100 gün</td><td>Silinen hesap en çok 100 gün yedeklerde kalabilir; yedekler yalnız felaket kurtarma için kullanılır</td></tr>
+</tbody></table></div>
+<h2>7. Haklarınız</h2>
+<p>KVKK m.11 ve GDPR m.15–22 kapsamında: verilerinizin işlenip işlenmediğini öğrenme, erişim ve kopya, düzeltme, silme, işlemeyi kısıtlama, itiraz, veri taşınabilirliği ve verdiğiniz rızayı geri alma haklarınız vardır. Talepler: <a href="mailto:info@duesgames.com">info@duesgames.com</a>. Talebinize en geç 30 gün içinde yanıt veririz. Kimliğinizi doğrulamak için arkadaş kodunuzu ve oyunda gösterilen tek kullanımlık bir kodu isteyebiliriz; bunu yapamazsak başka birinin verisini açıklamamak için talebi kısıtlı yerine getirebiliriz. Türkiye&#39;de Kişisel Verileri Koruma Kurulu&#39;na, AB/AEA&#39;da ve Birleşik Krallık&#39;ta yerel veri koruma otoritesine şikâyette bulunabilirsiniz.</p>
+<h2>8. Hesabınızı nasıl silersiniz</h2>
+<ul>
+<li><strong>Oyunun içinden:</strong> Ayarlar → Hesap → <strong>HESABI SİL</strong> → ne silineceğini okuyun → onay kutusuna <strong>SİL</strong> yazın → onaylayın. Silme hemen yapılır.</li>
+<li><strong>Web&#39;den, uygulamayı yeniden kurmadan:</strong> <a href="hesap-sil.html">/hesap-sil</a> sayfası. Oyunda Ayarlar → HESABI SİL → <strong>WEB İÇİN KOD</strong> ile aldığınız tek kullanımlık kodu (30 dakika geçerli) ve arkadaş kodunuzu yazarsanız hesap hemen silinir. Oyuna artık erişemiyorsanız aynı sayfadan kodsuz talep bırakabilirsiniz: arkadaş kodu herkese görünür olduğundan, yabancıların hesabınızı silmesini önlemek için en az 14 gün beklenir ve bu sürede hesapla oyuna giriş yapılırsa talep kendiliğinden iptal olur; giriş yapılmazsa ve hesap doğrulanabilirse en geç 30 gün içinde silinir.</li>
+<li><strong>Silinenler:</strong> oyuncu adı, arkadaş kodu, doğum yılı, bağlı giriş kimlikleri, oturumlar ve cihaz sırları, oyun ilerlemesi ve envanter, arkadaşlıklar, lonca üyeliği, sohbet mesajlarınız, engellemeleriniz ve sonuçlanmış şikâyetleriniz, keşif köyünüz, tanılama kayıtlarıyla hesap bağınız.</li>
+<li><strong>Kişisel veri olmadan saklananlar:</strong> Bölüm 6&#39;daki tabloda &quot;kalır&quot; yazan kayıtlar (maç, ekonomi, satın alma, harcama ve denetim kayıtları); bunlar artık kimseye bağlanamayan rastgele bir kimlik taşır.</li>
+<li>Uygulamayı kaldırmak hesabınızı silmez. Satın aldığınız oyun içi ürünler hesapla birlikte silinir ve geri getirilemez.</li>
+</ul>
+<h2>9. Güvenlik</h2>
+<p>Cihaz sırları, oturum belirteçleri, silme ve hesap aktarım kodları sunucuda yalnız özet olarak saklanır; girişlere ve isteklere hız sınırı uygulanır; veritabanı internete açık değildir; yönetici erişimi yalnız sunucunun kendisinden (şifreli SSH tüneliyle) mümkündür ve yönetici işlemleri kayıt altındadır. Uygulama ile hesap sunucusu arasındaki bağlantı ve bu web sayfaları HTTPS ile şifrelenir. Maç sırasında kullanılan gerçek zamanlı bağlantı (UDP) şu an ayrıca şifrelenmemektedir; bu bağlantıda yalnız oyun hamleleri, oyuncu adları, oda koduyla ya da arkadaş düellosuyla girişte rastgele hesap kimliği ve maç oturumu bilgisi taşınır, konum veya ödeme bilgisi taşınmaz. Hiçbir sistem tamamen güvenli değildir; bir ihlal olursa yasal sürelerde ilgili otoriteye ve size bildirim yaparız.</p>
+<h2>10. Çocuklar ve yaş</h2>
+<p>Oyun 13 yaş ve üzeri içindir; çocuklara yönelik değildir. Oyun içi satın alma, rastgele ödüllü sandıklar, oyuncular arası sohbet ve ödüllü reklam içerir. 13 yaşından küçükseniz oyunu kullanmayın; 13–17 yaş arasındaysanız oyunu bir ebeveyninizin ya da vasinizin izniyle oynayın ve satın almalardan önce onlara danışın. 13 yaşından küçük çocuklardan bilerek veri toplamayız. Ek güvence olarak, ilk gerçek para alımında doğum yılı sorulur: 13 yaşından küçük görünen hesaplara gerçek para alımı yapılmaz ve reklam gösterilmez; 18 yaşından küçük görünen hesaplara aylık harcama sınırı uygulanır ve reklam istekleri reşit olmayan kullanıcı olarak işaretlenir. Bir çocuğa ait veri fark ederseniz <a href="mailto:info@duesgames.com">info@duesgames.com</a> adresine yazın; hesabı sileriz.</p>
+<h2>11. Yurt dışına aktarım</h2>
+<p>Verileriniz Almanya (Avrupa Birliği, Frankfurt) bölgesindeki sunucularda işlenir. Bu bölge Türkiye dışındaysa, Türkiye&#39;deki oyuncuların verisinin aktarımı için KVKK m.9&#39;da öngörülen güvencelere (ör. Kişisel Verileri Koruma Kurulu&#39;nun ilan ettiği standart sözleşme) dayanırız. Google Play ve Google AdMob&#39;un yaptığı aktarımlar Google&#39;ın kendi aktarım mekanizmalarına (ör. AB standart sözleşme maddeleri) tabidir.</p>
+<h2>12. Değişiklikler</h2>
+<p>Bu politikayı güncelleyebiliriz. Önemli değişiklikleri oyun içinde veya güncelleme notlarında duyururuz; yeni bir rıza gerekiyorsa önce sorarız. Güncel metin her zaman <a href="gizlilik.html">/gizlilik</a> adresindedir. Kullanım koşulları: <a href="kosullar.html">/kosullar</a>.</p>
+<footer><p>Sunan: Due&#39;s Games · İletişim: <a href="mailto:info@duesgames.com">info@duesgames.com</a></p></footer>
+
+</main></body></html>

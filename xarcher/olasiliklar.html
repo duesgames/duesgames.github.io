@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; form-action 'self' https://api.duesgames.com; base-uri 'none'"><meta name="referrer" content="no-referrer"><title>X-Archer — Sandık olasılıkları</title><style>body{margin:0;background:#f6f4ef;color:#1d1d1f;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:12px 16px 48px}h1{font-size:1.55em;margin:.6em 0 .3em}h2{font-size:1.2em;margin:1.4em 0 .4em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+h3{font-size:1.05em;margin:1.1em 0 .3em}a{color:#0b57d0}blockquote{margin:0 0 1em;padding:.7em 1em;background:#fff3cd;border-left:4px solid #e0a800}blockquote p{margin:0}
+nav.top{font-size:.92em;padding:10px 0;border-bottom:1px solid #ddd;line-height:2}nav.top .brand{font-weight:800;margin-right:.4em}nav.top .lang{float:right;font-weight:700}
+.draft{background:#b3261e;color:#fff;padding:.7em 1em;border-radius:8px;margin:12px 0;font-weight:700}
+.tw{overflow-x:auto;margin:.5em 0 1em}table{border-collapse:collapse;width:100%;font-size:.93em;background:#fff}th,td{border:1px solid #ddd;padding:.35em .55em;text-align:left;vertical-align:top}
+th{background:#eceae4}td.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.sum td{font-weight:700}
+details{background:#fff;border:1px solid #ddd;border-radius:10px;padding:.4em .9em;margin:.6em 0}summary{cursor:pointer;font-weight:700;padding:.3em 0}
+form{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:12px 0 20px}label{display:block;margin:.6em 0 .2em;font-weight:600}
+input[type=text],input[type=email]{width:100%;box-sizing:border-box;padding:.6em;font-size:1em;border:1px solid #bbb;border-radius:6px}
+.check{font-weight:400;display:flex;gap:.5em;align-items:flex-start}button{margin-top:.9em;padding:.75em 1.2em;font-size:1em;font-weight:700;border:0;border-radius:8px;color:#fff;background:#b3261e;cursor:pointer}
+button.alt{background:#44474e}.msg{padding:.8em 1em;border-radius:8px;margin:12px 0;background:#e6f4ea;border:1px solid #34a853}.msg.err{background:#fce8e6;border-color:#d93025}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}small,.mut{color:#555}footer{margin-top:2.5em;border-top:1px solid #ddd;font-size:.9em;color:#555}</style></head><body><main>
+<nav class="top"><span class="brand">X-Archer</span> <a href="gizlilik.html">Gizlilik Politikası</a> · <a href="kosullar.html">Kullanım Koşulları</a> · <a href="hesap-sil.html">Hesap silme</a> · <strong>Sandık olasılıkları</strong> <a class="lang" hreflang="en" href="odds.html">English</a></nav>
+<h1>X-Archer sandık olasılıkları</h1>
+<p>Bu sayfa, Due&#39;s Games tarafından sunulan X-Archer oyunundaki rastgele ödüllerin olasılıklarını gösterir. Aynı tablolar oyunda, her sandığın satın alma düğmesinin yanındaki <strong>Olasılıklar</strong> penceresinde, satın almadan önce gösterilir. Sandıklar yalnız oyun içi parayla (altın, elmas, kara inci) açılır; gerçek parayla doğrudan sandık satılmaz. Her çekiliş bağımsızdır.</p>
+<blockquote><p><strong>TEST DEĞERLERİ:</strong> Oyun dengesi sürüyor; aşağıdaki oranlar sunucunun bugün çekilişte kullandığı değerlerdir ama kesinleşmemiştir ve değişebilir. Oyundaki olasılık penceresi her zaman güncel tabloyu gösterir.</p></blockquote>
+<p class="mut"><small>Veri sürümü 2.6.1+f966daa7 · katalog dev-0.10.0</small></p>
+<h2>Sandıklar</h2>
+<details><summary>Altın sandığı · Okçu</summary>
+<p class="mut">Oyun içi fiyat: 10.000 altın</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%15,00</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%2,25</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%0,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%15,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%15,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%17,50</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%5,84</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,08</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,42</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%5,83</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%2,08</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,42</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%5,83</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%2,08</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,42</td></tr>
+<tr><td>1.000 altın</td><td class="p">%40,00</td></tr>
+<tr><td>2 elmas</td><td class="p">%10,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Elmas sandığı · Okçu</summary>
+<p class="mut">Oyun içi fiyat: 100 elmas</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%6,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%4,72</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%0,83</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%1,58</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,28</td></tr>
+<tr><td>2.000 altın</td><td class="p">%22,22</td></tr>
+<tr><td>Kahraman · Sıradan (Buz Okçusu)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Seçkin (Orman Korucusu)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Nadir (Gölge Okçusu)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Epik (Kutup Okçusu)</td><td class="p">%2,78</td></tr>
+<tr><td>Demir ×1</td><td class="p">%8,33</td></tr>
+<tr><td>Ay kristali ×1</td><td class="p">%2,78</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Kara inci sandığı · Okçu</summary>
+<p class="mut">Oyun içi fiyat: 60 kara inci</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%2,50</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%5,00</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%5,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%6,67</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%13,34</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%3,34</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,22</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%4,45</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%3,33</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,22</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%4,45</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,22</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,45</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,11</td></tr>
+<tr><td>Kahraman · Sıradan (Buz Okçusu)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Seçkin (Orman Korucusu)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Nadir (Gölge Okçusu)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Epik (Kutup Okçusu)</td><td class="p">%3,33</td></tr>
+<tr><td>4.000 altın</td><td class="p">%20,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Başlangıç sandığı · Okçu</summary>
+<p class="mut"> Ödül olarak verilir (mağazada satılmaz).</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%25,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%25,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%25,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%25,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%33,34</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%33,33</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%33,33</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Altın sandığı · Gladyatör</summary>
+<p class="mut">Oyun içi fiyat: 10.000 altın</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%15,00</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%2,25</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%0,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%15,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%15,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%17,50</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%5,84</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,08</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,42</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%5,83</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%2,08</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,42</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%5,83</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%2,08</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,42</td></tr>
+<tr><td>1.000 altın</td><td class="p">%40,00</td></tr>
+<tr><td>2 elmas</td><td class="p">%10,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Elmas sandığı · Gladyatör</summary>
+<p class="mut">Oyun içi fiyat: 100 elmas</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%6,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%4,72</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%0,83</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%1,58</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,28</td></tr>
+<tr><td>2.000 altın</td><td class="p">%22,22</td></tr>
+<tr><td>Kahraman · Sıradan (Demir Gladyatör)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Seçkin (Alev Gladyatörü)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Nadir (Cesur Gladyatör)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Epik (Güneş Şövalyesi)</td><td class="p">%2,78</td></tr>
+<tr><td>Demir ×1</td><td class="p">%8,33</td></tr>
+<tr><td>Ay kristali ×1</td><td class="p">%2,78</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Kara inci sandığı · Gladyatör</summary>
+<p class="mut">Oyun içi fiyat: 60 kara inci</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%2,50</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%5,00</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%5,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%6,67</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%13,34</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%3,34</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,22</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%4,45</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%3,33</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,22</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%4,45</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,22</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,45</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,11</td></tr>
+<tr><td>Kahraman · Sıradan (Demir Gladyatör)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Seçkin (Alev Gladyatörü)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Nadir (Cesur Gladyatör)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Epik (Güneş Şövalyesi)</td><td class="p">%3,33</td></tr>
+<tr><td>4.000 altın</td><td class="p">%20,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Başlangıç sandığı · Gladyatör</summary>
+<p class="mut"> Ödül olarak verilir (mağazada satılmaz).</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%25,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%25,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%25,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%25,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%33,34</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%33,33</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%33,33</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Altın sandığı · Büyücü</summary>
+<p class="mut">Oyun içi fiyat: 10.000 altın</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%15,00</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%2,25</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%0,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%15,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%15,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%2,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%17,50</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%5,84</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,08</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,42</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%5,83</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%2,08</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,42</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%5,83</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%2,08</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,42</td></tr>
+<tr><td>1.000 altın</td><td class="p">%40,00</td></tr>
+<tr><td>2 elmas</td><td class="p">%10,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Elmas sandığı · Büyücü</summary>
+<p class="mut">Oyun içi fiyat: 100 elmas</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%6,25</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%1,25</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%6,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,25</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%6,25</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,25</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%11,11</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%4,72</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%0,83</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%3,70</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%1,58</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%3,70</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,28</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%3,70</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,58</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,28</td></tr>
+<tr><td>2.000 altın</td><td class="p">%22,22</td></tr>
+<tr><td>Kahraman · Sıradan (Fırtına Büyücüsü)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Seçkin (Gizem Büyücüsü)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Nadir (Kırağı Büyücüsü)</td><td class="p">%2,78</td></tr>
+<tr><td>Kahraman · Epik (Koru Büyücüsü)</td><td class="p">%2,78</td></tr>
+<tr><td>Demir ×1</td><td class="p">%8,33</td></tr>
+<tr><td>Ay kristali ×1</td><td class="p">%2,78</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Kara inci sandığı · Büyücü</summary>
+<p class="mut">Oyun içi fiyat: 60 kara inci</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%2,50</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%7,50</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%5,00</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,50</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%10,00</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,50</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%7,50</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%5,00</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,50</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%7,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%10,00</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%5,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%6,67</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%13,34</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%10,00</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%3,34</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%2,22</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%4,45</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%3,33</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%2,22</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%4,45</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%1,11</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,22</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,45</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%3,33</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%1,11</td></tr>
+<tr><td>Kahraman · Sıradan (Fırtına Büyücüsü)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Seçkin (Gizem Büyücüsü)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Nadir (Kırağı Büyücüsü)</td><td class="p">%3,33</td></tr>
+<tr><td>Kahraman · Epik (Koru Büyücüsü)</td><td class="p">%3,33</td></tr>
+<tr><td>4.000 altın</td><td class="p">%20,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Başlangıç sandığı · Büyücü</summary>
+<p class="mut"> Ödül olarak verilir (mağazada satılmaz).</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%25,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%25,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%25,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%25,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%33,34</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%33,33</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%33,33</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%100,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Günlük ücretsiz sandık · Okçu</summary>
+<p class="mut">Günde bir kez ücretsiz.</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%24,00</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%12,00</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%3,60</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%0,40</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%12,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%6,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,80</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,20</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%9,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,35</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,15</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Orman Yayı)</td><td class="p">%6,72</td></tr>
+<tr><td>Silah · Seçkin (Rüzgâr Yayı)</td><td class="p">%3,36</td></tr>
+<tr><td>Silah · Nadir (Ayaz Yayı)</td><td class="p">%1,01</td></tr>
+<tr><td>Silah · Epik (Kutup Yıldızı)</td><td class="p">%0,11</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%4,20</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,10</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,63</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,07</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,36</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%1,68</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,50</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,06</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,52</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%1,26</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,38</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,04</td></tr>
+<tr><td>500 altın</td><td class="p">%55,00</td></tr>
+<tr><td>EXP kartı ×1</td><td class="p">%3,00</td></tr>
+<tr><td>Favori Sıradan kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%6,00</td></tr>
+<tr><td>Favori Epik kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%1,00</td></tr>
+<tr><td>3 elmas</td><td class="p">%5,00</td></tr>
+<tr><td>1 kara inci</td><td class="p">%2,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%85,00</td></tr>
+<tr><td>★★</td><td class="p">%10,00</td></tr>
+<tr><td>★★★</td><td class="p">%3,50</td></tr>
+<tr><td>★★★★</td><td class="p">%1,00</td></tr>
+<tr><td>★★★★★</td><td class="p">%0,40</td></tr>
+<tr><td>★★★★★★</td><td class="p">%0,10</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Sabit ekler (her açılışta, rastgele değil)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Epik favori kahraman parçası ×20</td><td class="p">Her açılışta</td></tr>
+<tr><td>Mühür ×1</td><td class="p">Her açılışta</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Günlük sandık her açılışta ayrıca sabit ekleri verir (aşağıda; rastgele değil).</li><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>&quot;Favori kahraman&quot; satırı: o nadirlikte seçtiğin favori kahramanın kopyası (seçilmemişse sandığın sınıfının kahramanı).</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Günlük ücretsiz sandık · Gladyatör</summary>
+<p class="mut">Günde bir kez ücretsiz.</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%24,00</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%12,00</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%3,60</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%0,40</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%12,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%6,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,80</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,20</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%9,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,35</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,15</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Demir Balta)</td><td class="p">%6,72</td></tr>
+<tr><td>Silah · Seçkin (Kızıl Balta)</td><td class="p">%3,36</td></tr>
+<tr><td>Silah · Nadir (Fırtına Baltası)</td><td class="p">%1,01</td></tr>
+<tr><td>Silah · Epik (Güneş Yaran)</td><td class="p">%0,11</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%4,20</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,10</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,63</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,07</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,36</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%1,68</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,50</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,06</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,52</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%1,26</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,38</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,04</td></tr>
+<tr><td>500 altın</td><td class="p">%55,00</td></tr>
+<tr><td>EXP kartı ×1</td><td class="p">%3,00</td></tr>
+<tr><td>Favori Sıradan kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%6,00</td></tr>
+<tr><td>Favori Epik kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%1,00</td></tr>
+<tr><td>3 elmas</td><td class="p">%5,00</td></tr>
+<tr><td>1 kara inci</td><td class="p">%2,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%85,00</td></tr>
+<tr><td>★★</td><td class="p">%10,00</td></tr>
+<tr><td>★★★</td><td class="p">%3,50</td></tr>
+<tr><td>★★★★</td><td class="p">%1,00</td></tr>
+<tr><td>★★★★★</td><td class="p">%0,40</td></tr>
+<tr><td>★★★★★★</td><td class="p">%0,10</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Sabit ekler (her açılışta, rastgele değil)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Epik favori kahraman parçası ×20</td><td class="p">Her açılışta</td></tr>
+<tr><td>Mühür ×1</td><td class="p">Her açılışta</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Günlük sandık her açılışta ayrıca sabit ekleri verir (aşağıda; rastgele değil).</li><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>&quot;Favori kahraman&quot; satırı: o nadirlikte seçtiğin favori kahramanın kopyası (seçilmemişse sandığın sınıfının kahramanı).</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<details><summary>Günlük ücretsiz sandık · Büyücü</summary>
+<p class="mut">Günde bir kez ücretsiz.</p>
+<h3>Garanti ekipman (her kutuda 1): yuva × nadirlik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%24,00</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%12,00</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%3,60</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%0,40</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%15,00</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%7,50</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%2,25</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,25</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%12,00</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%6,00</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%1,80</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,20</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%9,00</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%4,50</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%1,35</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,15</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Ek ödül (her kutuda 3 çekiliş; tek çekiliş olasılığı)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Silah · Sıradan (Çırak Asası)</td><td class="p">%6,72</td></tr>
+<tr><td>Silah · Seçkin (Kor Asası)</td><td class="p">%3,36</td></tr>
+<tr><td>Silah · Nadir (Ay Asası)</td><td class="p">%1,01</td></tr>
+<tr><td>Silah · Epik (Yıldız Dokuyan)</td><td class="p">%0,11</td></tr>
+<tr><td>Zırh · Sıradan (Deri Zırh)</td><td class="p">%4,20</td></tr>
+<tr><td>Zırh · Seçkin (Zincir Zırh)</td><td class="p">%2,10</td></tr>
+<tr><td>Zırh · Nadir (Plaka Zırh)</td><td class="p">%0,63</td></tr>
+<tr><td>Zırh · Epik (Ejder Zırhı)</td><td class="p">%0,07</td></tr>
+<tr><td>Kask · Sıradan (Deri Başlık)</td><td class="p">%3,36</td></tr>
+<tr><td>Kask · Seçkin (Demir Kask)</td><td class="p">%1,68</td></tr>
+<tr><td>Kask · Nadir (Şövalye Kaskı)</td><td class="p">%0,50</td></tr>
+<tr><td>Kask · Epik (Savaş Tacı)</td><td class="p">%0,06</td></tr>
+<tr><td>Kalkan · Sıradan (Tahta Kalkan)</td><td class="p">%2,52</td></tr>
+<tr><td>Kalkan · Seçkin (Yuvarlak Kalkan)</td><td class="p">%1,26</td></tr>
+<tr><td>Kalkan · Nadir (Kule Kalkanı)</td><td class="p">%0,38</td></tr>
+<tr><td>Kalkan · Epik (Aegis)</td><td class="p">%0,04</td></tr>
+<tr><td>500 altın</td><td class="p">%55,00</td></tr>
+<tr><td>EXP kartı ×1</td><td class="p">%3,00</td></tr>
+<tr><td>Favori Sıradan kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%6,00</td></tr>
+<tr><td>Favori Epik kahraman kopyası (oyuncunun seçtiği favori)</td><td class="p">%1,00</td></tr>
+<tr><td>3 elmas</td><td class="p">%5,00</td></tr>
+<tr><td>1 kara inci</td><td class="p">%2,00</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Yıldız (çıkan her ekipman için)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>★</td><td class="p">%85,00</td></tr>
+<tr><td>★★</td><td class="p">%10,00</td></tr>
+<tr><td>★★★</td><td class="p">%3,50</td></tr>
+<tr><td>★★★★</td><td class="p">%1,00</td></tr>
+<tr><td>★★★★★</td><td class="p">%0,40</td></tr>
+<tr><td>★★★★★★</td><td class="p">%0,10</td></tr>
+<tr class="sum"><td>Toplam</td><td class="p">%100,00</td></tr>
+</tbody></table></div>
+<h3>Sabit ekler (her açılışta, rastgele değil)</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>Epik favori kahraman parçası ×20</td><td class="p">Her açılışta</td></tr>
+<tr><td>Mühür ×1</td><td class="p">Her açılışta</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Günlük sandık her açılışta ayrıca sabit ekleri verir (aşağıda; rastgele değil).</li><li>Her kutu: 1 garanti ekipman + 3 bağımsız ek çekiliş. 10&#39;lu açılış = 10 ayrı kutu.</li><li>Her çekiliş bağımsızdır; önceki sonuçlar olasılıkları değiştirmez, aynı ödül tekrar çıkabilir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li><li>&quot;Favori kahraman&quot; satırı: o nadirlikte seçtiğin favori kahramanın kopyası (seçilmemişse sandığın sınıfının kahramanı).</li><li>Yüzdeler 0,01&#39;e yuvarlanır (en büyük kalan yöntemi; her bölümün toplamı tam %100,00). %0,01&#39;den küçük olasılıklar &quot;&lt;%0,01&quot; yazılır.</li></ul>
+</details>
+<h2>+ basma (eşya geliştirme)</h2>
+<details><summary>Başarı şansı (nadirliğe ve hedef +'ya göre)</summary>
+<h3>+ basma başarı şansı · Sıradan</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>+1 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+2 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+3 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+4 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+5 denemesi</td><td class="p">%95,00</td></tr>
+<tr><td>+6 denemesi</td><td class="p">%88,00</td></tr>
+<tr><td>+7 denemesi</td><td class="p">%65,00</td></tr>
+<tr><td>+8 denemesi</td><td class="p">%38,00</td></tr>
+<tr><td>+9 denemesi</td><td class="p">%18,00</td></tr>
+<tr><td>+10 denemesi</td><td class="p">%9,00</td></tr>
+</tbody></table></div>
+<h3>+ basma başarı şansı · Seçkin</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>+1 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+2 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+3 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+4 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+5 denemesi</td><td class="p">%93,00</td></tr>
+<tr><td>+6 denemesi</td><td class="p">%84,00</td></tr>
+<tr><td>+7 denemesi</td><td class="p">%58,00</td></tr>
+<tr><td>+8 denemesi</td><td class="p">%30,00</td></tr>
+<tr><td>+9 denemesi</td><td class="p">%14,00</td></tr>
+<tr><td>+10 denemesi</td><td class="p">%7,00</td></tr>
+</tbody></table></div>
+<h3>+ basma başarı şansı · Nadir</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>+1 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+2 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+3 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+4 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+5 denemesi</td><td class="p">%90,00</td></tr>
+<tr><td>+6 denemesi</td><td class="p">%78,00</td></tr>
+<tr><td>+7 denemesi</td><td class="p">%50,00</td></tr>
+<tr><td>+8 denemesi</td><td class="p">%22,00</td></tr>
+<tr><td>+9 denemesi</td><td class="p">%10,00</td></tr>
+<tr><td>+10 denemesi</td><td class="p">%5,00</td></tr>
+</tbody></table></div>
+<h3>+ basma başarı şansı · Epik</h3>
+<div class="tw"><table><thead><tr><th>Sonuç</th><th>Olasılık</th></tr></thead><tbody>
+<tr><td>+1 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+2 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+3 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+4 denemesi</td><td class="p">%100,00</td></tr>
+<tr><td>+5 denemesi</td><td class="p">%85,00</td></tr>
+<tr><td>+6 denemesi</td><td class="p">%70,00</td></tr>
+<tr><td>+7 denemesi</td><td class="p">%40,00</td></tr>
+<tr><td>+8 denemesi</td><td class="p">%15,00</td></tr>
+<tr><td>+9 denemesi</td><td class="p">%6,00</td></tr>
+<tr><td>+10 denemesi</td><td class="p">%3,00</td></tr>
+</tbody></table></div>
+<ul class="mut"><li>Başarısız denemede eşya ve mevcut + korunur; harcanan altın ve malzeme geri gelmez. Oran eşyanın nadirliğine ve hedef +&#39;ya göredir.</li><li>Şanssızlık telafisi (pity) yoktur: art arda denemeler olasılığı artırmaz.</li></ul>
+</details>
+<p>Efsun (özellik) olasılıkları eşyaya göre değişir ve oyunda Demirci ekranındaki olasılık penceresinde gösterilir.</p>
+<footer><p>Sunan: Due&#39;s Games · İletişim: <a href="mailto:info@duesgames.com">info@duesgames.com</a></p></footer>
+
+</main></body></html>
