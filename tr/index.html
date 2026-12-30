@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-Archer | Due’s Games: Üç dünya, on iki kahraman, tek çelik küre</title>
+<meta name="description" content="X-Archer’ın on iki kahramanıyla tanış, onları 3 boyutlu çevir ve neden savaştıklarını oku. Android’de kapalı testte, yakında Google Play’de.">
+<meta name="theme-color" content="#141b33">
+<link rel="canonical" href="https://duesgames.com/tr/">
+<link rel="alternate" hreflang="en" href="https://duesgames.com/"><link rel="alternate" hreflang="tr" href="https://duesgames.com/tr/"><link rel="alternate" hreflang="x-default" href="https://duesgames.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Due’s Games"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="X-Archer: üç dünya, on iki kahraman, tek çelik küre">
+<meta property="og:description" content="X-Archer’ın on iki kahramanıyla tanış, onları 3 boyutlu çevir ve neden savaştıklarını oku. Android’de kapalı testte, yakında Google Play’de.">
+<meta property="og:url" content="https://duesgames.com/tr/">
+<meta property="og:image" content="https://duesgames.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../arena.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "X-Archer", "url": "https://duesgames.com/tr/", "image": "https://duesgames.com/share.jpg", "description": "X-Archer'ın on iki kahramanıyla tanış, onları 3 boyutlu çevir ve neden savaştıklarını oku. Android'de kapalı testte, yakında Google Play'de.", "operatingSystem": "Android", "applicationCategory": "Game", "author": {"@type": "Organization", "name": "Due's Games", "url": "https://duesgames.com/"}}</script>
+<style>
+@font-face{font-family:Cinzel;font-weight:400 900;src:url(../cinzel.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Cinzel;font-weight:400 900;src:url(../cinzel-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(../nunito.woff2) format('woff2');font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(../nunito-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+:root{--navy:#141b33;--deep:#0a0e22;--panel:#1e2a4e;--line:#3c4a78;--gold:#d9a441;--pale:#f6d88a;--cream:#fff4d6;--soft:#c3cce4;--sky:#c5c9ef;--house:#7fd4ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--navy);-webkit-text-size-adjust:100%}
+body{color:var(--cream);font:500 1.125rem/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+img{display:block}a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:900;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.25rem)}
+:focus-visible{outline:3px solid var(--pale);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:78rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section[id]{scroll-margin-top:1rem}
+
+/* arena */
+.hero{position:relative;background:var(--sky);color:#200160;isolation:isolate}
+.top{position:relative;z-index:4;display:flex;align-items:center;gap:1.6rem;padding-block:1rem .6rem;font-weight:800;font-size:1rem}
+.mark{margin-right:auto;color:#c00270}
+.ink{fill:url(#lg)}
+.mark svg{display:block;height:3.1rem;width:auto;filter:drop-shadow(0 2px 3px #96005a59);overflow:visible}
+.sea .ink,.space .ink{fill:#fff}
+.foot svg{display:block;height:4rem;width:auto;color:#fff}
+.top nav{display:flex;gap:1.6rem}.top a{text-decoration:none}.top nav a:hover,.lang:hover{text-decoration:underline}
+.lang{padding:.35rem .9rem;border:2px solid currentColor;border-radius:.7rem}
+.say{position:absolute;z-index:3;top:5rem;left:0;right:0;text-align:center;pointer-events:none}
+.say img{width:clamp(15rem,25vw,23rem);height:auto;margin:0 auto .5rem;filter:drop-shadow(0 4px 6px #1b0b3a66)}
+h1{font-size:clamp(1.6rem,2.9vw,2.7rem)}
+.say p{margin:.45rem auto 0;max-width:36rem;padding-inline:1rem;font-size:1.125rem;font-weight:700;line-height:1.4}
+.scene{position:relative;aspect-ratio:1280/576;margin-top:3.5rem;overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stage{position:absolute;inset:0 auto 0 0;height:100%;aspect-ratio:1280/576}
+.stage img{position:absolute;z-index:2;height:auto;pointer-events:none}
+.stage .bg{inset:0;z-index:0;width:100%;height:100%}.stage .a{left:2%;top:31.4%;width:5.7%}.stage .g{left:93.2%;top:31.6%;width:4.7%}
+.stage canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+.tint{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}
+.sea .tint.s,.space .tint.p{opacity:1}
+.tint.s{background:linear-gradient(#0b5d9ecc,#0a3d7ad9)}.tint.p{background:linear-gradient(#0d0a2eeb,#2a1a5ccc)}
+.hero.sea,.hero.space{color:var(--cream)}.hero,.mark{transition:color .4s}
+.hud{position:absolute;z-index:3;left:50%;bottom:1.4rem;transform:translateX(-50%);display:flex;align-items:center;gap:.4rem;padding:.4rem;border:2px solid var(--gold);border-radius:1rem;background:linear-gradient(#1e2a4ef2,#111830f5);color:var(--cream)}
+.hud p{min-width:17.5rem;padding:0 1rem;font-weight:800;font-size:1rem;line-height:1.3;text-align:center}
+.hud fieldset{display:flex;border:0;padding:0}.hud input{position:absolute;opacity:0}
+.hud label{display:block;padding:.6rem 1rem;border-radius:.65rem;font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer}
+.hud label:hover{background:#2a3a6c}.hud input:checked+label{background:var(--gold);color:var(--navy)}.hud input:focus-visible+label{outline:3px solid var(--pale);outline-offset:2px}
+
+/* story: three worlds broken into one picture */
+.shatter{position:relative;height:clamp(25rem,44vw,40rem);border-top:4px solid var(--gold);background:var(--deep);overflow:hidden}
+.world{position:absolute;inset:0}
+.world img{position:absolute;top:0;height:100%;width:46%;object-fit:cover}
+.world:nth-child(1){clip-path:polygon(0 0,35% 0,30% 17%,37% 36%,30.5% 57%,35.5% 77%,31% 100%,0 100%)}
+.world:nth-child(2){clip-path:polygon(35% 0,69% 0,64% 21%,71% 40%,63.5% 62%,69% 81%,65% 100%,31% 100%,35.5% 77%,30.5% 57%,37% 36%,30% 17%)}
+.world:nth-child(3){clip-path:polygon(69% 0,100% 0,100% 100%,65% 100%,69% 81%,63.5% 62%,71% 40%,64% 21%)}
+.world:nth-child(1) img{left:0;object-position:14% 50%}.world:nth-child(2) img{left:27%;object-position:42% 50%}.world:nth-child(3) img{right:0;object-position:78% 50%}
+.world::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,#070a19ee)}
+.world div{position:absolute;z-index:1;bottom:1.6rem;width:25%}
+.world:nth-child(1) div{left:3%}.world:nth-child(2) div{left:37.5%}.world:nth-child(3) div{left:71%}
+.world h3{font-size:clamp(1.5rem,2.6vw,2.4rem);color:var(--pale)}
+.world p{margin-top:.3rem;font-size:1.0625rem;line-height:1.4}
+.crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crack polyline{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:bevel}
+.crack .g{stroke:#ffcf6e;stroke-width:22;opacity:.4;filter:blur(8px)}.crack .l{stroke:#fff0c4;stroke-width:4}
+.tellit{padding-block:clamp(3.5rem,7vw,6rem)}
+.tellit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2.5rem,6vw,6rem)}
+.tellit h2{margin-bottom:1.6rem}.tellit p+p{margin-top:1.1rem}.tellit p{max-width:38rem}
+.tellit blockquote{align-self:center;padding-left:1.6rem;border-left:4px solid var(--gold);font:700 clamp(1.4rem,2.3vw,2rem)/1.4 Cinzel,Georgia,serif;color:var(--pale)}
+.tellit cite{display:block;margin-top:1.1rem;font:700 1.0625rem/1.4 Nunito,sans-serif;color:var(--soft)}
+
+/* heroes */
+.cast{position:relative;isolation:isolate;background:var(--deep);border-top:4px solid var(--gold);padding-block:clamp(2.5rem,4vw,3.5rem) clamp(3rem,5vw,4.5rem);overflow:hidden}
+.cast .back{position:absolute;z-index:-1;inset:0;background-size:cover;background-position:50% 40%;opacity:0;transition:opacity .7s;filter:blur(5px) brightness(.38) saturate(1.15);transform:scale(1.03)}
+.cast .back.on{opacity:1}
+.cast::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0a0e22 0,#0a0e2200 22%,#0a0e2200 60%,#0a0e22e6)}
+.lead{margin-top:.9rem;max-width:42rem}
+.cast .lead{max-width:none}
+.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2vw,1.8rem);margin-top:1.5rem}
+.house{display:flex;flex-direction:column}.house .four{margin-top:auto}.house h3{font-size:1.25rem;color:var(--hc)}.house>p{margin:.1rem 0 .7rem;font-size:1rem;line-height:1.35;color:var(--soft)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.face{position:relative;aspect-ratio:1;border-radius:12px;background:url(../heroes.webp) var(--x) var(--y)/400% 300%;box-shadow:inset 0 0 0 2px #ffffff30;overflow:hidden}
+.face span{position:absolute;inset:auto 0 0;padding:1rem .2rem .2rem;font-weight:800;font-size:.875rem;line-height:1.2;text-align:center;background:linear-gradient(transparent,#070a19d9)}
+.face:hover{box-shadow:inset 0 0 0 3px var(--hc)}.face[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--pale)}
+.show{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1rem clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:1rem}
+.view{position:relative}
+.view .fit{position:relative;height:clamp(23rem,58vh,38rem)}
+.view img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.cast .fit{-webkit-mask:linear-gradient(#000 80%,#0000 99%),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#000 80%,#0000 99%),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:grab;touch-action:pan-y;border-radius:18px;transition:opacity .3s}
+.view canvas:active{cursor:grabbing}.view.live canvas{opacity:1}.view.live img.poster{opacity:0}
+.bar{position:absolute;left:50%;top:1rem;width:12rem;margin-left:-6rem;height:.5rem;border-radius:1rem;background:#0008;overflow:hidden;opacity:0;transition:opacity .2s}
+.bar i{display:block;height:100%;width:0;background:var(--pale)}.view.busy .bar{opacity:1}
+.acts{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.btn{min-height:2.9rem;padding:.55rem 1.5rem;border:2px solid var(--gold);border-radius:.85rem;background:linear-gradient(#34447a,#1b2752);font-weight:800;box-shadow:inset 0 2px 0 #ffffff30,0 3px 0 #0a0e22}
+.btn:hover{background:linear-gradient(#3f5290,#22305f)}.btn:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #ffffff20,0 1px 0 #0a0e22}
+.btn.go{border-color:#0c3a16;background:linear-gradient(#43b755,#1f7a2f);color:#fff;text-shadow:0 2px 2px #0a3312}.btn.go:hover{background:linear-gradient(#4cc85f,#258a37)}
+.acts small{flex-basis:100%;text-align:center;font-size:1rem;color:var(--soft)}
+.no3d .acts,.no3d canvas{display:none}
+.tale[hidden]{display:none}
+.tale h3{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.tale .who{margin-top:.2rem;font-weight:800;font-size:1.1875rem;color:var(--hc)}
+.tale .say-it{margin-top:1.1rem;font-size:1.1875rem;line-height:1.62;max-width:36rem}
+.tale dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid #ffffff38;font-size:1.0625rem;line-height:1.45;max-width:36rem}
+.tale dt{color:var(--soft);font-weight:700}.tale dd{margin:0}.tale dd b{color:var(--pale);font-weight:800}
+.arms{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;min-width:0;margin-top:1.2rem;border:0;padding:0}
+.arms legend{float:left;margin-right:.6rem;color:var(--soft);font-weight:700;font-size:1.0625rem}
+.pic{width:var(--s,4rem);aspect-ratio:1;background:url(../img/items.webp) calc(var(--k)*20%) calc(var(--n)*33.3333%)/600% 400%}
+.arms button{border-radius:12px;background:#0a0e22a6;box-shadow:inset 0 0 0 2px #ffffff30}.arms button:hover{box-shadow:inset 0 0 0 2px var(--rc)}.arms button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--pale)}
+
+/* armory */
+.armory{padding-block:clamp(4rem,7vw,6.5rem)}
+.armory .duo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:2rem clamp(2rem,5vw,4.5rem);align-items:start;margin-top:2rem}
+.rack{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.8rem}
+.rack h3{font:800 1.0625rem/1.3 Nunito,sans-serif;color:var(--soft);margin-bottom:.45rem}
+.rack div div{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.rack button{--s:100%;border-radius:10px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 38%,#141b33),#0f1530 78%);box-shadow:inset 0 -4px 0 var(--rc);overflow:hidden}
+.rack button:hover{filter:brightness(1.2)}.rack button[aria-pressed=true]{outline:3px solid var(--pale);outline-offset:1px}
+.bench .view{border-radius:22px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc) 34%,#1e2a4e),#0d1330 72%)}
+.bench .fit{height:clamp(19rem,32vw,27rem)}
+.bench .pic{--s:min(80%,19rem);position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);transition:opacity .3s}.bench .view.live .pic{opacity:0}
+.bench h3{margin-top:1.1rem;font-size:1.9rem}.bench h3+p{font-weight:800;color:var(--rc)}.bench p+p{margin-top:.3rem;font-size:1.125rem;min-height:3.2em}
+
+/* worlds */
+.atlas{background:var(--deep);border-top:4px solid var(--gold);padding-block:clamp(3.5rem,6vw,5.5rem)}
+.atlas .duo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:2rem clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:2rem}
+.atlas figure{position:relative;border:3px solid var(--gold);border-radius:18px;overflow:hidden;aspect-ratio:792/352;background:#0d1330}
+.atlas figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.atlas figcaption{position:absolute;inset:auto 0 0;padding:2.4rem 1.1rem .7rem;font:900 clamp(1.15rem,2vw,1.6rem)/1.2 Cinzel,Georgia,serif;background:linear-gradient(transparent,#070a19e0)}
+.places h3{font-size:1.25rem;color:var(--pale)}.places h3:not(:first-child){margin-top:1.1rem}
+.places div{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.25rem}
+.places button{padding:.3rem 0;font-weight:700;border-bottom:3px solid transparent;text-align:left}.places button:hover{color:var(--pale)}.places button[aria-pressed=true]{color:var(--pale);border-color:var(--gold)}
+
+/* modes: four gates */
+.gates{padding-block:clamp(4rem,7vw,6.5rem)}
+.gates ul{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:2.2rem;padding:0;list-style:none}
+.gates img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% 0 0/40% 40% 0 0;border:4px solid var(--gold);border-bottom-width:10px}
+.gates h3{margin-top:1rem;font-size:1.5rem;color:var(--pale)}.gates p{margin-top:.3rem;font-size:1.0625rem;line-height:1.5}
+
+/* kingdom */
+.kingdom .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:1rem clamp(2rem,5vw,4.5rem);align-items:end;padding-bottom:clamp(2rem,4vw,3.25rem)}
+.kingdom img{width:100%;height:auto;border-top:4px solid var(--gold)}
+
+/* end */
+footer{border-top:4px solid var(--gold);padding-block:clamp(3rem,6vw,5rem) 2rem}
+.follow{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem 3rem}
+.follow ul{display:flex;flex-wrap:wrap;gap:.7rem;padding:0;list-style:none}
+.follow li a{display:block;text-decoration:none}
+.small{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);font-size:1rem}
+.small span{flex:1 1 18rem;max-width:30rem;margin-right:auto}
+
+@media(max-width:1000px){
+ .hud{flex-direction:column;gap:.2rem}.hud p{padding:.35rem 1rem}
+ .rack{grid-template-columns:1fr}
+ .arms legend{float:none;flex:0 0 100%;margin:0}
+ .arms{--s:3.4rem}
+ .roster{display:flex;overflow-x:auto;margin-inline:calc(-1*clamp(1.25rem,4vw,3rem));padding:0 clamp(1.25rem,4vw,3rem) .5rem;gap:1.4rem;scroll-snap-type:x proximity;scrollbar-width:none}.roster::-webkit-scrollbar{display:none}
+ .house{flex:none;width:19.5rem;scroll-snap-align:center}
+ .gates ul{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+ .top{flex-wrap:wrap;gap:.3rem 1rem;padding-bottom:.2rem}
+ .top nav{order:3;width:100%;overflow-x:auto;gap:1.3rem;padding-block:.35rem;scrollbar-width:none}.top nav a{white-space:nowrap}.top nav::-webkit-scrollbar{display:none}
+ .say{position:relative;top:0;padding-top:.4rem}.say img{width:min(64vw,17rem)}.scene{margin-top:-1rem}
+}
+@media(max-width:760px){
+ .say img{width:min(72vw,17rem)}.say p{font-size:1.0625rem}
+ .mark svg{height:2.6rem}
+ .scene{aspect-ratio:auto;height:24rem;margin-top:-1.5rem}
+ .hud{bottom:.8rem;width:calc(100% - 1.5rem);max-width:24rem}.hud p{min-width:0}.hud fieldset{width:100%}.hud label{padding:.6rem .4rem;text-align:center}.hud fieldset div{flex:1}
+ .shatter{height:auto;display:grid}
+ .world,.world:nth-child(n){position:relative;inset:auto;height:15.5rem;clip-path:polygon(0 7%,16% 0,31% 8%,50% 1%,67% 9%,84% 1%,100% 7%,100% 100%,0 100%)}
+ .world:first-child{clip-path:none}.world+.world{margin-top:-1.3rem}
+ .world:nth-child(n) img{left:0;width:100%}.world:nth-child(n) div{left:1.25rem;right:1.25rem;width:auto;bottom:1.5rem}
+ .crack{display:none}
+ .tellit .wrap,.show,.armory .duo,.atlas .duo,.kingdom .wrap{grid-template-columns:minmax(0,1fr)}
+ .tellit blockquote{margin-top:.5rem}
+ .show{margin-top:.4rem;gap:1.4rem}.view .fit{height:min(26rem,62svh)}
+ .armory .duo{gap:1.2rem}.bench{order:-1;position:sticky;top:0;z-index:3;margin-inline:calc(-1*clamp(1.25rem,4vw,3rem));padding:.6rem clamp(1.25rem,4vw,3rem) .7rem;background:var(--navy);box-shadow:0 10px 18px -8px #0a0e22}
+ .bench .fit{height:min(15rem,34svh)}.bench h3{margin-top:.5rem;font-size:1.4rem;display:inline-block;margin-right:.6rem}.bench h3+p{display:inline-block}.bench p+p{margin-top:0;font-size:1rem;line-height:1.4;min-height:2.8em}
+ .kingdom img{height:20rem;object-fit:cover;object-position:52% 50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+ <div class="tint s"></div><div class="tint p"></div>
+ <div class="top wrap">
+  <a class="mark" href="./" aria-label="Due’s Games, ana sayfa"><svg viewBox="195 548 686 316" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="401" y1="548" x2="648" y2="864"><stop offset="0" stop-color="#e0108a"/><stop offset=".45" stop-color="#c0006e"/><stop offset="1" stop-color="#85005a"/></linearGradient></defs><path class="ink" d="M740.0 861.0C736.0 860.6 729.5 859.0 725.2 857.3C716.8 854.0 715.3 850.4 719.2 842.7C722.7 835.7 725.5 835.0 735.2 838.6C744.5 842.1 751.4 842.7 755.0 840.2C758.6 837.8 756.2 834.6 749.4 832.5C738.7 829.2 735.5 828.1 732.8 826.8C717.5 819.3 717.9 799.3 733.5 791.3C742.7 786.5 757.4 785.8 771.2 789.3C780.6 791.8 782.7 795.2 779.1 802.4C775.6 809.5 773.4 810.2 764.2 807.3C752.7 803.7 744.7 804.7 745.9 809.5C746.3 811.3 747.5 811.8 758.7 815.5C776.0 821.1 780.9 825.8 780.8 836.8C780.7 854.1 765.3 863.2 740.0 861.0ZM336.5 860.6C320.1 858.1 306.9 848.7 303.0 836.7C292.9 805.6 321.1 782.8 363.3 787.8C379.6 789.7 383.3 793.1 378.9 802.2C376.3 807.4 374.1 808.4 367.5 807.0C357.5 804.9 345.1 804.8 339.7 806.7C324.7 811.9 322.9 832.5 336.8 839.2C345.3 843.2 360.1 842.2 361.7 837.5C362.7 834.3 361.6 832.3 358.8 832.1C348.1 831.4 346.5 831.0 345.2 828.5C344.1 826.3 344.2 820.9 345.4 818.3C347.2 814.7 346.4 814.8 364.2 814.8C383.0 814.8 383.6 815.0 384.8 819.1C386.5 824.7 386.1 843.5 384.3 847.8C382.0 853.0 372.9 857.9 361.7 859.8C356.0 860.8 340.8 861.3 336.5 860.6ZM407.0 859.7C404.3 859.0 402.8 857.1 402.8 854.1C402.8 851.7 404.8 847.6 419.2 820.3C432.8 794.7 435.3 790.7 438.2 789.1C439.4 788.4 453.3 788.0 455.6 788.6C458.8 789.5 460.0 791.3 471.1 811.8C480.2 828.8 482.7 833.3 484.7 837.0C491.1 848.9 492.2 851.3 492.2 854.0C492.2 859.3 491.0 859.8 479.8 859.8C468.2 859.8 467.9 859.7 463.9 851.5C461.6 846.5 462.9 846.9 446.8 847.1C431.5 847.4 433.0 846.9 430.3 852.3C426.8 859.4 426.0 859.8 415.7 859.9C411.5 859.9 407.7 859.8 407.0 859.7ZM519.6 859.7C513.0 858.5 512.6 855.0 513.8 814.7C514.7 787.9 514.5 788.2 528.0 788.4C537.0 788.5 534.6 786.7 551.6 806.2C555.6 810.8 559.3 814.7 559.8 814.9C561.8 815.9 561.8 815.9 577.8 797.2C585.9 787.7 584.8 788.3 593.5 788.3C605.5 788.3 607.1 789.5 607.7 798.3C608.1 804.7 608.8 852.0 608.5 853.8C608.2 855.7 606.3 858.3 604.5 859.2C602.9 860.0 591.2 860.1 588.8 859.4C583.9 857.9 583.5 856.5 583.1 838.2C582.7 824.1 582.8 824.2 575.4 833.8C566.2 845.6 564.1 847.6 560.5 847.9C557.1 848.2 555.7 846.9 546.6 834.9C538.3 824.1 538.5 823.9 538.2 842.3C537.9 856.8 537.6 857.8 533.1 859.3C531.6 859.8 521.8 860.1 519.6 859.7ZM643.2 859.7C637.1 859.3 635.7 858.0 635.3 852.2C634.7 845.1 635.1 793.7 635.7 792.5C636.4 791.2 638.4 789.4 639.9 788.8C641.8 788.0 690.4 788.1 692.2 789.0C695.1 790.3 696.2 793.2 695.9 798.5C695.5 805.6 695.3 805.6 676.7 806.0C660.0 806.4 660.3 806.3 660.3 810.5C660.3 814.4 660.3 814.4 674.0 814.7C686.5 815.0 687.8 815.1 689.1 816.7C691.3 819.2 691.3 826.1 689.1 828.7C687.3 830.8 687.4 830.8 674.1 831.0C660.5 831.2 661.0 831.1 660.3 833.8C659.8 835.7 660.4 837.5 661.7 838.3C663.2 839.2 665.5 839.4 680.9 839.6C695.9 839.9 695.2 839.7 697.4 842.6C700.2 846.1 699.2 856.0 695.8 858.6C694.6 859.5 694.6 859.5 684.5 859.7C671.6 860.0 647.5 860.0 643.2 859.7ZM451.6 828.6C453.6 827.9 453.5 826.8 450.8 821.4C447.6 814.7 446.9 814.7 443.6 821.7C441.5 826.3 441.5 828.2 443.8 828.8C445.1 829.1 450.6 829.0 451.6 828.6ZM781.0 777.1C740.5 773.4 717.9 763.9 717.1 750.3C716.8 744.9 721.1 734.6 728.8 722.7C734.3 714.1 740.3 713.3 753.0 719.5C768.4 726.9 777.3 729.8 787.5 730.5C798.7 731.4 805.4 724.9 799.1 719.4C796.6 717.1 792.0 715.5 775.8 711.0C743.0 702.0 731.1 691.9 728.1 670.5C724.2 643.0 741.0 620.0 771.7 610.5C799.6 601.9 848.5 606.5 867.9 619.6C875.9 625.0 877.7 632.1 873.1 641.1C865.4 656.4 860.8 661.2 853.5 661.6C849.9 661.8 847.9 661.3 837.4 657.4C822.5 651.9 817.3 650.4 810.0 649.7C797.1 648.4 789.8 653.5 794.6 660.2C796.7 663.1 800.6 664.8 811.6 667.5C845.3 675.7 856.8 680.5 865.9 689.7C884.8 708.8 880.4 742.7 856.7 760.4C839.5 773.3 810.0 779.8 781.0 777.1ZM476.2 776.5C449.5 772.8 430.8 760.7 420.7 740.5C414.0 727.1 412.7 715.8 415.7 695.5C417.6 682.0 417.7 680.8 418.0 656.3C418.3 632.3 418.3 631.7 419.9 629.1C421.1 627.0 421.8 626.6 437.2 620.0C444.9 616.7 452.1 613.5 453.3 613.0C465.2 607.7 469.2 607.3 473.4 611.3C476.9 614.5 477.0 615.6 477.0 651.2C477.0 677.4 477.5 703.8 478.0 706.8C480.2 720.5 496.4 724.4 504.0 713.1C507.5 707.9 507.5 707.4 508.0 668.2C508.5 630.5 508.4 631.2 511.7 628.1C515.7 624.5 552.0 608.6 556.5 608.5C559.9 608.5 563.9 611.4 565.2 614.9C566.8 619.0 566.2 643.8 564.3 656.8C562.4 669.7 561.9 674.9 562.7 676.0C563.0 676.6 563.5 675.5 564.2 672.2C572.3 633.4 604.5 606.3 642.5 606.3C658.4 606.3 667.0 607.9 677.3 612.5C700.7 623.0 716.2 643.4 720.6 669.3C721.5 674.5 721.5 695.9 720.6 698.8C719.4 702.6 716.6 704.5 711.2 705.0C709.5 705.2 689.0 705.5 665.6 705.6C618.3 705.9 621.7 705.7 621.7 708.0C621.7 710.2 628.4 719.0 632.5 722.1C644.0 730.8 658.3 731.2 682.6 723.5C698.2 718.6 702.0 718.5 706.7 722.6C711.5 726.9 711.7 733.1 707.5 746.4C702.5 762.0 695.4 767.6 674.1 773.1C658.1 777.2 635.8 777.5 622.2 773.8C593.3 765.9 573.8 744.6 565.5 711.8C562.0 697.9 561.8 698.0 561.3 712.7C560.8 729.2 557.3 739.1 547.7 751.0C532.7 769.9 503.7 780.2 476.2 776.5ZM203.5 774.7C202.1 774.2 199.8 771.7 199.4 770.3C198.8 768.1 199.2 766.3 209.5 731.7C214.7 714.3 214.7 714.1 216.1 709.5C216.7 707.3 218.5 701.4 219.9 696.5C227.6 670.5 228.0 669.2 227.4 666.0C226.9 663.8 224.1 652.9 221.8 644.8C214.3 617.8 213.1 612.5 214.3 611.4C216.0 609.7 217.7 610.7 234.3 623.7C240.8 628.7 251.8 637.2 263.3 646.0C268.0 649.6 268.2 649.7 278.7 658.2C291.9 668.9 291.9 668.8 283.2 680.2C281.0 682.9 278.2 686.6 276.9 688.3C274.8 691.0 265.2 703.3 255.1 716.3C243.3 731.4 243.6 730.9 245.7 732.4C247.2 733.5 248.2 733.1 277.3 717.8C281.1 715.9 291.3 710.5 300.0 706.0C308.7 701.5 319.4 695.9 323.7 693.7C328.0 691.4 336.8 686.8 343.3 683.4C366.6 671.3 367.3 670.8 365.4 666.6C364.4 664.3 362.7 663.2 348.5 655.5C345.2 653.7 340.9 651.4 339.0 650.3C331.8 646.4 307.8 633.4 298.0 628.1C292.4 625.1 285.4 621.3 282.5 619.7C279.6 618.1 275.7 616.0 273.8 615.0C272.0 614.0 269.1 612.5 267.3 611.5C262.2 608.7 250.1 602.1 246.0 599.8C243.9 598.7 237.7 595.3 232.2 592.3C226.7 589.2 218.9 585.0 214.9 582.8C206.9 578.4 204.9 577.1 203.9 575.4C202.5 572.9 203.3 569.6 205.6 568.5C209.4 566.7 318.6 566.9 327.8 568.7C380.5 578.9 413.1 624.1 409.0 681.5C405.6 730.1 369.0 770.0 323.8 774.4C319.0 774.8 204.9 775.1 203.5 774.7ZM670.2 670.9C673.0 668.7 666.2 657.2 659.0 652.3C651.0 646.9 638.6 647.1 630.3 652.7C622.4 658.1 616.1 670.1 620.8 671.2C624.6 672.0 669.0 671.8 670.2 670.9ZM717.2 630.1C713.7 628.4 714.4 630.1 703.1 593.7C698.0 577.2 702.9 563.7 716.8 555.6C731.6 546.9 752.3 555.3 758.2 572.4C761.7 582.4 759.0 587.7 736.9 614.2C735.9 615.3 733.4 618.3 731.3 620.8C723.1 630.8 721.0 632.2 717.2 630.1Z" fill="currentColor"/></svg></a>
+  <nav aria-label="Ana menü"><a href="#story">Hikâye</a><a href="#heroes">Kahramanlar</a><a href="#armory">Cephanelik</a><a href="#worlds">Dünyalar</a><a href="#modes">Modlar</a><a href="#follow">Bizi takip et</a></nav>
+  <a class="lang" id="lang" href="../" lang="en" hreflang="en">English</a>
+ </div>
+ <div class="say">
+  <img src="../img/x-archer.webp" alt="X-Archer" width="900" height="282">
+  <h1>İki kule. Tek çelik küre.</h1>
+  <p>X-Archer Android’de kapalı testte, yakında Google Play’de. Beklerken bir atış dene.</p>
+ </div>
+ <div class="scene" id="scene" tabindex="0" role="application" aria-label="Oynanabilir sahne. Çelik küreye ok atmak için Enter’a bas.">
+  <div class="stage" id="stage">
+   <img class="bg" src="../arena.webp" alt="" width="2560" height="1152">
+   <img class="a" src="../archer.webp" alt="" width="142" height="240">
+   <img class="g" src="../gladiator.webp" alt="" width="118" height="251">
+   <canvas id="cv"></canvas>
+  </div>
+  <div class="hud" id="hud">
+   <p id="msg" role="status">Geri çek ve bırak, ok gitsin</p>
+   <fieldset><legend class="vh">Arena</legend>
+    <div><input type="radio" name="w" id="w0" value="land" checked><label for="w0">Kara</label></div>
+    <div><input type="radio" name="w" id="w1" value="sea"><label for="w1">Su altı</label></div>
+    <div><input type="radio" name="w" id="w2" value="space"><label for="w2">Uzay</label></div>
+   </fieldset>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="story">
+  <div class="shatter">
+   <div class="world"><img src="../img/earth.webp" alt="" width="1536" height="800" loading="lazy"><div><h3 lang="en">Aetherion</h3><p>Yaşamın dünyası. Ormanlar, dağlar, kaleler.</p></div></div>
+   <div class="world"><img src="../img/underwater.webp" alt="" width="1536" height="800" loading="lazy"><div><h3 lang="en">Neryth</h3><p>Derinliklerin dünyası. Okyanusun altında unutulmuş şehirler.</p></div></div>
+   <div class="world"><img src="../img/space.webp" alt="" width="1536" height="800" loading="lazy"><div><h3 lang="en">Astravon</h3><p>Yıldızların dünyası. Yerçekimi yok ve makineler uyanıyor.</p></div></div>
+   <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="g"><polyline points="35,0 30,17 37,36 30.5,57 35.5,77 31,100"/><polyline points="69,0 64,21 71,40 63.5,62 69,81 65,100"/></g><g class="l"><polyline points="35,0 30,17 37,36 30.5,57 35.5,77 31,100"/><polyline points="69,0 64,21 71,40 63.5,62 69,81 65,100"/></g></svg>
+  </div>
+  <div class="tellit"><div class="wrap">
+   <div><h2>Gökyüzünün yarıldığı gece</h2><p>Kral Aldren üç hanedanı tek sancakta toplamıştı. Sonra sekiz yaşındaki kızı Elira bir kış gecesi öldü ve krallığın altın çağı onunla birlikte bitti.</p><p>Arcanis’in başbüyücüsü Malachar ona yasak bir kitapla ve bir sözle geldi: Ruhlar geri çağrılabilir. Kral, Ruh Tapınağı’nda elini uzattı ve Ruh Çekirdeği parçalandı. Gökyüzü yarıldı. Okyanuslar karayı yuttu. Birbirine hiç değmemiş üç dünya iç içe geçti.</p><p>Çekirdeğin içinde çok eski bir şey bekliyordu. Adı Vorath, Ruhların Efendisi. Aldren kendi ruhunu son parçaya bağlayıp onu mühürledi. Ama mühür aç. Beslenmesi gerekiyor.</p><p>Bunun için hanedanlar Ruh Arenaları’nı kurdu. İki savaşçı, iki kule, doksan saniye. Kimse ötekine vurmaz. Aralarındaki çelik küreye vururlar ve her isabet mührü besler.</p></div>
+   <blockquote>“Çekirdeğin parçalarını bulun. Mührü koruyun. Ve her ne olursa olsun, kızımın sesini takip etmeyin.”<cite>Kral Aldren’in vasiyeti</cite></blockquote>
+  </div></div>
+ </section>
+ <section class="cast" id="heroes">
+  <div class="back on" style="background-image:url(../img/world/tapinak.webp)"></div><div class="back" style="background-image:url(../img/world/kul.webp)"></div><div class="back" style="background-image:url(../img/world/kristal.webp)"></div>
+  <div class="wrap">
+   <div class="head"><h2>On iki kahraman, on iki sebep</h2><p class="lead">O geceden on beş yıl sonra büyük turnuva başlıyor. Bir kahraman seç, onu çevir ve anlatacaklarını dinle.</p></div>
+   <div class="roster" role="group" aria-label="Kahraman seç"><div class="house" style="--hc:#7fd4ff"><h3 lang="en">Sylvaris</h3><p>Okçular. Hızlı ve sığ atışlar, isabet ister.</p><div class="four"><button class="face" type="button" data-h="archer_frost" aria-pressed="true" aria-label="Lyra, Buz Okçusu" style="--x:0.000%;--y:0%"><span>Lyra</span></button><button class="face" type="button" data-h="archer_ranger" aria-pressed="false" aria-label="Rowan, Orman Korucusu" style="--x:33.333%;--y:0%"><span>Rowan</span></button><button class="face" type="button" data-h="archer_shade" aria-pressed="false" aria-label="Kael, Gölge Okçusu" style="--x:66.666%;--y:0%"><span>Kael</span></button><button class="face" type="button" data-h="archer_polar" aria-pressed="false" aria-label="Eryndor, Kutup Okçusu" style="--x:99.999%;--y:0%"><span>Eryndor</span></button></div></div><div class="house" style="--hc:#ff9a4a"><h3 lang="en">Valdoran</h3><p>Gladyatörler. Küreyi en sert iten ağır balta atışları.</p><div class="four"><button class="face" type="button" data-h="glad_iron" aria-pressed="false" aria-label="Garron, Demir Gladyatör" style="--x:0.000%;--y:50%"><span>Garron</span></button><button class="face" type="button" data-h="glad_flame" aria-pressed="false" aria-label="Darius, Alev Gladyatörü" style="--x:33.333%;--y:50%"><span>Darius</span></button><button class="face" type="button" data-h="glad_valor" aria-pressed="false" aria-label="Magnus, Cesur Gladyatör" style="--x:66.666%;--y:50%"><span>Magnus</span></button><button class="face" type="button" data-h="glad_sun" aria-pressed="false" aria-label="Aureon, Güneş Şövalyesi" style="--x:99.999%;--y:50%"><span>Aureon</span></button></div></div><div class="house" style="--hc:#c79bff"><h3 lang="en">Arcanis</h3><p>Büyücüler. Üçünün en hızlı ve en düz atışı.</p><div class="four"><button class="face" type="button" data-h="mage_storm" aria-pressed="false" aria-label="Orwyn, Fırtına Büyücüsü" style="--x:0.000%;--y:100%"><span>Orwyn</span></button><button class="face" type="button" data-h="mage_arcane" aria-pressed="false" aria-label="Selene, Gizem Büyücüsü" style="--x:33.333%;--y:100%"><span>Selene</span></button><button class="face" type="button" data-h="mage_rime" aria-pressed="false" aria-label="Elysia, Kırağı Büyücüsü" style="--x:66.666%;--y:100%"><span>Elysia</span></button><button class="face" type="button" data-h="mage_grove" aria-pressed="false" aria-label="Sylphara, Koru Büyücüsü" style="--x:99.999%;--y:100%"><span>Sylphara</span></button></div></div></div>
+   <div class="show">
+    <div class="view" id="heroview">
+     <div class="fit"><img class="poster" id="poster" src="../img/hero/archer_frost.webp" alt="" width="900" height="900" loading="lazy">
+      <canvas id="hv" tabindex="0" role="img" aria-label="3 boyutlu görünüm: Lyra. Çevirmek için sol ve sağ ok tuşlarını kullan."></canvas><div class="bar" aria-hidden="true"><i></i></div></div>
+     <div class="acts"><button class="btn go" type="button" id="atk">Saldır</button><button class="btn" type="button" id="chr">Sevin</button><small>Çevirmek için sürükle</small></div>
+     <p id="herr" role="status" hidden>3 boyutlu model yüklenemedi. Bağlantını kontrol edip kahramanı yeniden seç.</p>
+    </div>
+    <div aria-live="polite">
+     <article class="tale" id="t-archer_frost" style="--hc:#7fd4ff">
+      <h3 lang="en">Lyra</h3><p class="who">Buz Okçusu, Sylvaris</p>
+      <p class="say-it">Kardeşim Parçalanış Gecesi’nde kayboldu. Elini tutuyordum. Gökyüzü yarıldığında avucumda yalnızca soğuk kaldı. On beş yıldır o soğuğu oklarımda taşıyorum. Buraya unvan için gelmedim. Üç dünyanın yolları bu arenada kesişiyor ve er ya da geç birinin onu görmüş olması gerek.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Parçalayan Ok.</b> Keskin, hızlı ve düz giden ok; küreyi daha sert iter.</dd><dt>Düelloda</dt><dd>Uzaktan isabetleri daha çok acıtır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="bow_oak" aria-pressed="true" aria-label="Orman Yayı" title="Orman Yayı" style="--rc:#5cd152"><span class="pic" style="--k:0;--n:0;display:block"></span></button><button type="button" data-i="bow_hunter" aria-pressed="false" aria-label="Rüzgâr Yayı" title="Rüzgâr Yayı" style="--rc:#4599ff"><span class="pic" style="--k:0;--n:1;display:block"></span></button><button type="button" data-i="bow_frost" aria-pressed="false" aria-label="Ayaz Yayı" title="Ayaz Yayı" style="--rc:#b86bfa"><span class="pic" style="--k:0;--n:2;display:block"></span></button><button type="button" data-i="bow_dragon" aria-pressed="false" aria-label="Kutup Yıldızı" title="Kutup Yıldızı" style="--rc:#ffc233"><span class="pic" style="--k:0;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-archer_ranger" style="--hc:#7fd4ff" hidden>
+      <h3 lang="en">Rowan</h3><p class="who">Orman Korucusu, Sylvaris</p>
+      <p class="say-it">Eldoria’nın ormanları her yıl biraz daha daralıyor. Yarıklardan sızanlar önce köyleri aldı, sonra kuyuları, sonra çocukların uykusunu. Korucular her patikaya yetişemiyor. Ama burada tutturduğum her isabet mührü besliyor ve mühür ayakta kaldıkça evimin ışıkları yanıyor. Başka bir sebebe ihtiyacım yok.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Rüzgâr Oku.</b> Taşıdığı rüzgârla küreyi hızla savurur.</dd><dt>Düelloda</dt><dd>Maçın ilk isabetleri daha çok acıtır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="bow_oak" aria-pressed="false" aria-label="Orman Yayı" title="Orman Yayı" style="--rc:#5cd152"><span class="pic" style="--k:0;--n:0;display:block"></span></button><button type="button" data-i="bow_hunter" aria-pressed="true" aria-label="Rüzgâr Yayı" title="Rüzgâr Yayı" style="--rc:#4599ff"><span class="pic" style="--k:0;--n:1;display:block"></span></button><button type="button" data-i="bow_frost" aria-pressed="false" aria-label="Ayaz Yayı" title="Ayaz Yayı" style="--rc:#b86bfa"><span class="pic" style="--k:0;--n:2;display:block"></span></button><button type="button" data-i="bow_dragon" aria-pressed="false" aria-label="Kutup Yıldızı" title="Kutup Yıldızı" style="--rc:#ffc233"><span class="pic" style="--k:0;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-archer_shade" style="--hc:#7fd4ff" hidden>
+      <h3 lang="en">Kael</h3><p class="who">Gölge Okçusu, Sylvaris</p>
+      <p class="say-it">Adımı bir zamanlar gülerek söylerlerdi. Kalabalık bir sofrada, güzel bir gülüşle. Sonra bir gece, güvendiğim biri kapımızı içeriden açtı. Artık gölgede yürüyorum, çünkü öyleleri gölgeye saklanır. Listemde tek bir isim kaldı. Arena herkesi aynı ışığın altına çıkarır. Ben de orada bekliyorum.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Ok Yağmuru.</b> Yukarıdan üç ok yağar.</dd><dt>Düelloda</dt><dd>Her beşinci isabet daha sert iner.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="bow_oak" aria-pressed="false" aria-label="Orman Yayı" title="Orman Yayı" style="--rc:#5cd152"><span class="pic" style="--k:0;--n:0;display:block"></span></button><button type="button" data-i="bow_hunter" aria-pressed="false" aria-label="Rüzgâr Yayı" title="Rüzgâr Yayı" style="--rc:#4599ff"><span class="pic" style="--k:0;--n:1;display:block"></span></button><button type="button" data-i="bow_frost" aria-pressed="true" aria-label="Ayaz Yayı" title="Ayaz Yayı" style="--rc:#b86bfa"><span class="pic" style="--k:0;--n:2;display:block"></span></button><button type="button" data-i="bow_dragon" aria-pressed="false" aria-label="Kutup Yıldızı" title="Kutup Yıldızı" style="--rc:#ffc233"><span class="pic" style="--k:0;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-archer_polar" style="--hc:#7fd4ff" hidden>
+      <h3 lang="en">Eryndor</h3><p class="who">Kutup Okçusu, Sylvaris</p>
+      <p class="say-it">Sylvaris’in ilk okçuları buzulların ardına bir yemin bıraktı: Üç dünya bir gün birleşirse kuzey nöbetine döner. Dedem bekledi. Babam bekledi. Gökyüzü benim zamanımda yarıldı. Yayı duvardan indirdim, kapıyı kapattım ve güneye yürüdüm. Yemin eski, ama süresi dolmadı.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Kutup Yıldızı.</b> Kürenin içinden geçer ve iki kez vurur: girerken ve çıkarken.</dd><dt>Düelloda</dt><dd>Art arda her isabet sonrakini güçlendirir.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="bow_oak" aria-pressed="false" aria-label="Orman Yayı" title="Orman Yayı" style="--rc:#5cd152"><span class="pic" style="--k:0;--n:0;display:block"></span></button><button type="button" data-i="bow_hunter" aria-pressed="false" aria-label="Rüzgâr Yayı" title="Rüzgâr Yayı" style="--rc:#4599ff"><span class="pic" style="--k:0;--n:1;display:block"></span></button><button type="button" data-i="bow_frost" aria-pressed="false" aria-label="Ayaz Yayı" title="Ayaz Yayı" style="--rc:#b86bfa"><span class="pic" style="--k:0;--n:2;display:block"></span></button><button type="button" data-i="bow_dragon" aria-pressed="true" aria-label="Kutup Yıldızı" title="Kutup Yıldızı" style="--rc:#ffc233"><span class="pic" style="--k:0;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-glad_iron" style="--hc:#ff9a4a" hidden>
+      <h3 lang="en">Garron</h3><p class="who">Demir Gladyatör, Valdoran</p>
+      <p class="say-it">Drakmor’da bizim demirimize güvenilirdi. Sonra babamın dövdüğü kapılardan biri, herkesin hatırladığı en kötü gecede dayanamadı ve suç adımızın yanına yazıldı. O kapıdan ne geçtiğini kimse sormadı. Bu balta onun dövdüğü son şey. Adımızı eskisi gibi söyledikleri güne kadar her savaşta onu kaldıracağım.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Bumerang Balta.</b> Gider ve geri döner. Küreye iki yönde de çarpabilir.</dd><dt>Düelloda</dt><dd>Biraz daha az hasar alır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="axe_iron" aria-pressed="true" aria-label="Demir Balta" title="Demir Balta" style="--rc:#5cd152"><span class="pic" style="--k:1;--n:0;display:block"></span></button><button type="button" data-i="axe_bronze" aria-pressed="false" aria-label="Kızıl Balta" title="Kızıl Balta" style="--rc:#4599ff"><span class="pic" style="--k:1;--n:1;display:block"></span></button><button type="button" data-i="axe_double" aria-pressed="false" aria-label="Fırtına Baltası" title="Fırtına Baltası" style="--rc:#b86bfa"><span class="pic" style="--k:1;--n:2;display:block"></span></button><button type="button" data-i="axe_titan" aria-pressed="false" aria-label="Güneş Yaran" title="Güneş Yaran" style="--rc:#ffc233"><span class="pic" style="--k:1;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-glad_flame" style="--hc:#ff9a4a" hidden>
+      <h3 lang="en">Darius</h3><p class="who">Alev Gladyatörü, Valdoran</p>
+      <p class="say-it">Kralın bizi kurtarmak için canını verdiğini söylüyorlar. Güzel hikâye. Cesedini gören yok. Babam o gece Ruh Tapınağı’nın kapısında nöbetteydi, o da eve dönmedi. Ne zaman sorsam bir kapı daha kapanıyor. Ateşin iyi yanı bu işte. Kapalı kapıları hiç umursamaz.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Alev Baltası.</b> Baltaları tutuşturur. Her alevli isabet sonrakine eklenir.</dd><dt>Düelloda</dt><dd>Ağır yaralıyken daha hızlı atar.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="axe_iron" aria-pressed="false" aria-label="Demir Balta" title="Demir Balta" style="--rc:#5cd152"><span class="pic" style="--k:1;--n:0;display:block"></span></button><button type="button" data-i="axe_bronze" aria-pressed="true" aria-label="Kızıl Balta" title="Kızıl Balta" style="--rc:#4599ff"><span class="pic" style="--k:1;--n:1;display:block"></span></button><button type="button" data-i="axe_double" aria-pressed="false" aria-label="Fırtına Baltası" title="Fırtına Baltası" style="--rc:#b86bfa"><span class="pic" style="--k:1;--n:2;display:block"></span></button><button type="button" data-i="axe_titan" aria-pressed="false" aria-label="Güneş Yaran" title="Güneş Yaran" style="--rc:#ffc233"><span class="pic" style="--k:1;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-glad_valor" style="--hc:#ff9a4a" hidden>
+      <h3 lang="en">Magnus</h3><p class="who">Cesur Gladyatör, Valdoran</p>
+      <p class="say-it">Taht on beş yıldır boş. Üç hanedan birbirine bakıyor, kimse oturmaya cesaret edemiyor. Ben ediyorum. Valdoran’da yemin söylenen bir söz değil, omuzda taşınan bir yüktür. Bu turnuvayı kazanan konuşacak, krallık dinleyecek. Miğferimi altından yaptırdım ki en arka sıradakiler bile kimin konuştuğunu görsün.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Öfke.</b> Kısa süre çok daha hızlı atar.</dd><dt>Düelloda</dt><dd>Her isabette biraz can kazanır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="axe_iron" aria-pressed="false" aria-label="Demir Balta" title="Demir Balta" style="--rc:#5cd152"><span class="pic" style="--k:1;--n:0;display:block"></span></button><button type="button" data-i="axe_bronze" aria-pressed="false" aria-label="Kızıl Balta" title="Kızıl Balta" style="--rc:#4599ff"><span class="pic" style="--k:1;--n:1;display:block"></span></button><button type="button" data-i="axe_double" aria-pressed="true" aria-label="Fırtına Baltası" title="Fırtına Baltası" style="--rc:#b86bfa"><span class="pic" style="--k:1;--n:2;display:block"></span></button><button type="button" data-i="axe_titan" aria-pressed="false" aria-label="Güneş Yaran" title="Güneş Yaran" style="--rc:#ffc233"><span class="pic" style="--k:1;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-glad_sun" style="--hc:#ff9a4a" hidden>
+      <h3 lang="en">Aureon</h3><p class="who">Güneş Şövalyesi, Valdoran</p>
+      <p class="say-it">Kral bize üç emir bıraktı. Parçaları bulun. Mührü koruyun. Kızımın sesini takip etmeyin. İlk ikisini anlıyorum, bütün ömrümü onlara verdim. Üçüncüsü beni geceleri uyandırıyor. İnsan kimseyi bir sese karşı uyarmaz, o sesin duyulacağından emin değilse.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Meteor Balta.</b> Gökten kürenin üstüne dev bir balta düşer.</dd><dt>Düelloda</dt><dd>Canının yarısı gidince daha sert vurur.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="axe_iron" aria-pressed="false" aria-label="Demir Balta" title="Demir Balta" style="--rc:#5cd152"><span class="pic" style="--k:1;--n:0;display:block"></span></button><button type="button" data-i="axe_bronze" aria-pressed="false" aria-label="Kızıl Balta" title="Kızıl Balta" style="--rc:#4599ff"><span class="pic" style="--k:1;--n:1;display:block"></span></button><button type="button" data-i="axe_double" aria-pressed="false" aria-label="Fırtına Baltası" title="Fırtına Baltası" style="--rc:#b86bfa"><span class="pic" style="--k:1;--n:2;display:block"></span></button><button type="button" data-i="axe_titan" aria-pressed="true" aria-label="Güneş Yaran" title="Güneş Yaran" style="--rc:#ffc233"><span class="pic" style="--k:1;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-mage_storm" style="--hc:#c79bff" hidden>
+      <h3 lang="en">Orwyn</h3><p class="who">Fırtına Büyücüsü, Arcanis</p>
+      <p class="say-it">Malachar benim öğrencimdi. Parlaktı, sabırsızdı ve ona yanlış şeyi öğrettim: Her kapının bir anahtarı olduğunu. Kralın kulağına fısıldadığında ben çok geç kalmıştım. Artık yaşlıyım, sakalım bembeyaz, ama fırtına hâlâ sözümü dinliyor. Başladığım dersi bitirmeye geldim.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Zincir Yıldırım.</b> Küreyi bulana kadar uzayan zikzak bir şimşek.</dd><dt>Düelloda</dt><dd>Yetenekleri daha erken dolar.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="staff_willow" aria-pressed="true" aria-label="Çırak Asası" title="Çırak Asası" style="--rc:#5cd152"><span class="pic" style="--k:2;--n:0;display:block"></span></button><button type="button" data-i="staff_crystal" aria-pressed="false" aria-label="Kor Asası" title="Kor Asası" style="--rc:#4599ff"><span class="pic" style="--k:2;--n:1;display:block"></span></button><button type="button" data-i="staff_storm" aria-pressed="false" aria-label="Ay Asası" title="Ay Asası" style="--rc:#b86bfa"><span class="pic" style="--k:2;--n:2;display:block"></span></button><button type="button" data-i="staff_star" aria-pressed="false" aria-label="Yıldız Dokuyan" title="Yıldız Dokuyan" style="--rc:#ffc233"><span class="pic" style="--k:2;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-mage_arcane" style="--hc:#c79bff" hidden>
+      <h3 lang="en">Selene</h3><p class="who">Gizem Büyücüsü, Arcanis</p>
+      <p class="say-it">Arcanis bazı kitaplarını kilitler, sonra kilidi kimin taktığını unutur. Ben hatırlıyorum. Bu krallığı yıkan bilgi değildi. Saklanan bilgiydi. Yasak sayfaların yarısını okudum, öteki yarısı bu arenanın altında bir yerde. Kaybedersem sır olarak kalacak. Bu yüzden kaybetmeyi düşünmüyorum.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Ruh Küresi.</b> Yavaş ama itişi çok güçlü bir küre.</dd><dt>Düelloda</dt><dd>Rakip öndeyken daha sert vurur.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="staff_willow" aria-pressed="false" aria-label="Çırak Asası" title="Çırak Asası" style="--rc:#5cd152"><span class="pic" style="--k:2;--n:0;display:block"></span></button><button type="button" data-i="staff_crystal" aria-pressed="true" aria-label="Kor Asası" title="Kor Asası" style="--rc:#4599ff"><span class="pic" style="--k:2;--n:1;display:block"></span></button><button type="button" data-i="staff_storm" aria-pressed="false" aria-label="Ay Asası" title="Ay Asası" style="--rc:#b86bfa"><span class="pic" style="--k:2;--n:2;display:block"></span></button><button type="button" data-i="staff_star" aria-pressed="false" aria-label="Yıldız Dokuyan" title="Yıldız Dokuyan" style="--rc:#ffc233"><span class="pic" style="--k:2;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-mage_rime" style="--hc:#c79bff" hidden>
+      <h3 lang="en">Elysia</h3><p class="who">Kırağı Büyücüsü, Arcanis</p>
+      <p class="say-it">Okyanuslar karayı yuttuğunda herkes yukarıdakiler için ağladı. Aşağıdakileri kimse saymadı. Neryth’in şehirlerinde hâlâ ışık yanıyor. Buzun altından görüyorum. Kanatlarım orada işe yaramaz, ama kırağım suyu durdurabilir. Tek bir yol açacak kadar güç topluyorum. Bir tane yeter.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>Zaman Bükümü.</b> Zaman bükülür, asa daha çabuk hazır olur.</dd><dt>Düelloda</dt><dd>Yetenekli atışları daha çok acıtır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="staff_willow" aria-pressed="false" aria-label="Çırak Asası" title="Çırak Asası" style="--rc:#5cd152"><span class="pic" style="--k:2;--n:0;display:block"></span></button><button type="button" data-i="staff_crystal" aria-pressed="false" aria-label="Kor Asası" title="Kor Asası" style="--rc:#4599ff"><span class="pic" style="--k:2;--n:1;display:block"></span></button><button type="button" data-i="staff_storm" aria-pressed="true" aria-label="Ay Asası" title="Ay Asası" style="--rc:#b86bfa"><span class="pic" style="--k:2;--n:2;display:block"></span></button><button type="button" data-i="staff_star" aria-pressed="false" aria-label="Yıldız Dokuyan" title="Yıldız Dokuyan" style="--rc:#ffc233"><span class="pic" style="--k:2;--n:3;display:block"></span></button></fieldset>
+     </article>
+     <article class="tale" id="t-mage_grove" style="--hc:#c79bff" hidden>
+      <h3 lang="en">Sylphara</h3><p class="who">Koru Büyücüsü, Arcanis</p>
+      <p class="say-it">Üç dünyaya birden kök salmaya çalışan ağaç ya hepsini birbirine bağlar ya da ortadan yarılır. Parçalanış’tan beri korumda yapraklar gece mavi, gündüz gümüş açıyor. Kimin kazandığı umurumda değil. Terazinin hangi yana eğildiği umurumda. Nereye eğilirse ağırlığımı öteki yana koyarım.</p>
+      <dl><dt>İmza yeteneği</dt><dd><b>İkiz Hüzme.</b> Asadan yan yana iki enerji hüzmesi çıkar.</dd><dt>Düelloda</dt><dd>Yetenekleri daha erken dolar ve daha çok acıtır.</dd></dl>
+      <fieldset class="arms"><legend>Elindeki silah</legend><button type="button" data-i="staff_willow" aria-pressed="false" aria-label="Çırak Asası" title="Çırak Asası" style="--rc:#5cd152"><span class="pic" style="--k:2;--n:0;display:block"></span></button><button type="button" data-i="staff_crystal" aria-pressed="false" aria-label="Kor Asası" title="Kor Asası" style="--rc:#4599ff"><span class="pic" style="--k:2;--n:1;display:block"></span></button><button type="button" data-i="staff_storm" aria-pressed="false" aria-label="Ay Asası" title="Ay Asası" style="--rc:#b86bfa"><span class="pic" style="--k:2;--n:2;display:block"></span></button><button type="button" data-i="staff_star" aria-pressed="true" aria-label="Yıldız Dokuyan" title="Yıldız Dokuyan" style="--rc:#ffc233"><span class="pic" style="--k:2;--n:3;display:block"></span></button></fieldset>
+     </article>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="armory" id="armory">
+  <div class="wrap">
+   <h2>Cephanelik</h2><p class="lead">Yirmi dört parça, dört nadirlik basamağı. Yakından görmek için birini seç.</p>
+   <div class="duo">
+    <div class="rack" role="group" aria-label="Eşya seç"><div><h3>Yaylar</h3><div><button type="button" data-i="bow_oak" aria-pressed="false" aria-label="Orman Yayı, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:0;--n:0;display:block"></span></button><button type="button" data-i="bow_hunter" aria-pressed="false" aria-label="Rüzgâr Yayı, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:0;--n:1;display:block"></span></button><button type="button" data-i="bow_frost" aria-pressed="false" aria-label="Ayaz Yayı, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:0;--n:2;display:block"></span></button><button type="button" data-i="bow_dragon" aria-pressed="false" aria-label="Kutup Yıldızı, Epik" style="--rc:#ffc233"><span class="pic" style="--k:0;--n:3;display:block"></span></button></div></div><div><h3>Baltalar</h3><div><button type="button" data-i="axe_iron" aria-pressed="false" aria-label="Demir Balta, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:1;--n:0;display:block"></span></button><button type="button" data-i="axe_bronze" aria-pressed="false" aria-label="Kızıl Balta, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:1;--n:1;display:block"></span></button><button type="button" data-i="axe_double" aria-pressed="false" aria-label="Fırtına Baltası, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:1;--n:2;display:block"></span></button><button type="button" data-i="axe_titan" aria-pressed="false" aria-label="Güneş Yaran, Epik" style="--rc:#ffc233"><span class="pic" style="--k:1;--n:3;display:block"></span></button></div></div><div><h3>Asalar</h3><div><button type="button" data-i="staff_willow" aria-pressed="false" aria-label="Çırak Asası, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:2;--n:0;display:block"></span></button><button type="button" data-i="staff_crystal" aria-pressed="false" aria-label="Kor Asası, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:2;--n:1;display:block"></span></button><button type="button" data-i="staff_storm" aria-pressed="false" aria-label="Ay Asası, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:2;--n:2;display:block"></span></button><button type="button" data-i="staff_star" aria-pressed="false" aria-label="Yıldız Dokuyan, Epik" style="--rc:#ffc233"><span class="pic" style="--k:2;--n:3;display:block"></span></button></div></div><div><h3>Kasklar</h3><div><button type="button" data-i="helm_cap" aria-pressed="false" aria-label="Deri Başlık, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:3;--n:0;display:block"></span></button><button type="button" data-i="helm_iron" aria-pressed="false" aria-label="Demir Kask, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:3;--n:1;display:block"></span></button><button type="button" data-i="helm_knight" aria-pressed="false" aria-label="Şövalye Kaskı, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:3;--n:2;display:block"></span></button><button type="button" data-i="helm_crown" aria-pressed="false" aria-label="Savaş Tacı, Epik" style="--rc:#ffc233"><span class="pic" style="--k:3;--n:3;display:block"></span></button></div></div><div><h3>Zırhlar</h3><div><button type="button" data-i="armor_leather" aria-pressed="false" aria-label="Deri Zırh, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:4;--n:0;display:block"></span></button><button type="button" data-i="armor_chain" aria-pressed="false" aria-label="Zincir Zırh, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:4;--n:1;display:block"></span></button><button type="button" data-i="armor_plate" aria-pressed="false" aria-label="Plaka Zırh, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:4;--n:2;display:block"></span></button><button type="button" data-i="armor_dragon" aria-pressed="false" aria-label="Ejder Zırhı, Epik" style="--rc:#ffc233"><span class="pic" style="--k:4;--n:3;display:block"></span></button></div></div><div><h3>Kalkanlar</h3><div><button type="button" data-i="shield_wood" aria-pressed="false" aria-label="Tahta Kalkan, Sıradan" style="--rc:#5cd152"><span class="pic" style="--k:5;--n:0;display:block"></span></button><button type="button" data-i="shield_round" aria-pressed="false" aria-label="Yuvarlak Kalkan, Seçkin" style="--rc:#4599ff"><span class="pic" style="--k:5;--n:1;display:block"></span></button><button type="button" data-i="shield_tower" aria-pressed="false" aria-label="Kule Kalkanı, Nadir" style="--rc:#b86bfa"><span class="pic" style="--k:5;--n:2;display:block"></span></button><button type="button" data-i="shield_aegis" aria-pressed="true" aria-label="Aegis, Epik" style="--rc:#ffc233"><span class="pic" style="--k:5;--n:3;display:block"></span></button></div></div></div>
+    <div class="bench" style="--rc:#ffc233">
+     <div class="view" id="itemview"><div class="fit"><span class="pic" style="--k:5;--n:3"></span><canvas id="ic" tabindex="0" role="img" aria-label="3 boyutlu görünüm: Aegis. Çevirmek için sol ve sağ ok tuşlarını kullan."></canvas><div class="bar" aria-hidden="true"><i></i></div></div></div>
+     <div aria-live="polite"><h3 id="iname" lang="en">Aegis</h3><p id="irare">Epik</p><p id="itext">Güneşi saklamaz. Bir tane taşır.</p></div>
+     <p id="ierr" role="status" hidden>3 boyutlu model yüklenemedi. Bağlantını kontrol edip eşyayı yeniden seç.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="atlas" id="worlds">
+  <div class="wrap">
+   <h2>Savunacak on yedi yer</h2><p class="lead">Hava da değişir: aynı vadi seni gün batımında, fırtınada ya da gece yarısı karşılayabilir.</p>
+   <div class="duo">
+    <figure><img id="wi" src="../img/world/kristal.webp" alt="Kristal Mağara" width="792" height="352" loading="lazy"><figcaption id="wn">Kristal Mağara</figcaption></figure>
+    <div class="places" role="group" aria-label="Yer seç"><h3 lang="en">Aetherion</h3><div><button type="button" data-w="vadi" aria-pressed="false">Yeşil Vadi</button><button type="button" data-w="kum" aria-pressed="false">Kum Krallığı</button><button type="button" data-w="buz" aria-pressed="false">Buz Gölü</button><button type="button" data-w="tapinak" aria-pressed="false">Kayıp Tapınak</button><button type="button" data-w="liman" aria-pressed="false">Korsan Limanı</button><button type="button" data-w="mantar" aria-pressed="false">Işıklı Mantar Ormanı</button><button type="button" data-w="kul" aria-pressed="false">Kül Dağı</button></div><h3 lang="en">Neryth</h3><div><button type="button" data-w="mercan" aria-pressed="false">Mercan Bahçesi</button><button type="button" data-w="batikgemi" aria-pressed="false">Batık Gemi</button><button type="button" data-w="batiksehir" aria-pressed="false">Batık Şehir</button><button type="button" data-w="buzalti" aria-pressed="false">Buzun Altı</button><button type="button" data-w="bacalar" aria-pressed="false">Volkan Bacaları</button></div><h3 lang="en">Astravon</h3><div><button type="button" data-w="morayi" aria-pressed="false">Mor Ay</button><button type="button" data-w="kristal" aria-pressed="true">Kristal Mağara</button><button type="button" data-w="istasyon" aria-pressed="false">Terk Edilmiş İstasyon</button><button type="button" data-w="kizilgezegen" aria-pressed="false">Kızıl Gezegen</button><button type="button" data-w="goktasi" aria-pressed="false">Göktaşı Kuşağı</button></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="gates" id="modes">
+  <div class="wrap"><h2>Oynamanın dört yolu</h2>
+   <ul>
+    <li><img src="../img/duel.webp" alt="" width="720" height="900" loading="lazy"><h3>Düello</h3><p>Tek rakip, tek küre, doksan saniye. Gerçek bir rakiple oyna ya da botla ısın.</p></li>
+    <li><img src="../img/adventure.webp" alt="" width="900" height="720" loading="lazy"><h3>Macera</h3><p>Kuleni tek başına savun, bölüm bölüm ilerle. Kafadan vuruş daha çok acıtır, sonda da bir boss bekler.</p></li>
+    <li><img src="../img/siege.webp" alt="" width="900" height="720" loading="lazy" style="object-position:86% 50%"><h3>Kuşatma</h3><p>Onlarca aşamalık tek ve uzun bir koşu. Melek sana bir güç sunar, şeytan bir pazarlık.</p></li>
+    <li><img src="../img/endless.webp" alt="" width="900" height="720" loading="lazy"><h3>Sonsuz</h3><p>Dünyalar arasındaki karanlık yarık. O bitmez. Biten sen olursun.</p></li>
+   </ul>
+  </div>
+ </section>
+ <section class="kingdom" id="kingdom">
+  <div class="wrap"><h2>Savaşların arasında yönetecek bir krallık</h2><p>Kaleni geliştir, demircide daha iyi silahlar döv, loncanla buluş. Savaşta kazandığın her şey buraya döner.</p></div>
+  <img src="../town.webp" alt="Oyuncunun yuvarlak köyü yukarıdan: kale, demirci, pazar ve arena" width="2060" height="930" loading="lazy">
+ </section>
+</main>
+<footer id="follow">
+ <div class="wrap">
+  <div class="follow">
+   <h2>X-Archer’ı ilk sen gör</h2>
+   <ul>
+    <li><a class="btn" href="https://www.instagram.com/duesgames/">Instagram</a></li>
+    <li><a class="btn" href="https://www.tiktok.com/@duesgames">TikTok</a></li>
+    <li><a class="btn" href="https://www.youtube.com/@duesgames">YouTube</a></li>
+    <li><a class="btn" href="https://x.com/duesgames">X</a></li>
+   </ul>
+  </div>
+  <div class="small"><div class="foot"><svg viewBox="195 548 686 316" aria-hidden="true"><path d="M740.0 861.0C736.0 860.6 729.5 859.0 725.2 857.3C716.8 854.0 715.3 850.4 719.2 842.7C722.7 835.7 725.5 835.0 735.2 838.6C744.5 842.1 751.4 842.7 755.0 840.2C758.6 837.8 756.2 834.6 749.4 832.5C738.7 829.2 735.5 828.1 732.8 826.8C717.5 819.3 717.9 799.3 733.5 791.3C742.7 786.5 757.4 785.8 771.2 789.3C780.6 791.8 782.7 795.2 779.1 802.4C775.6 809.5 773.4 810.2 764.2 807.3C752.7 803.7 744.7 804.7 745.9 809.5C746.3 811.3 747.5 811.8 758.7 815.5C776.0 821.1 780.9 825.8 780.8 836.8C780.7 854.1 765.3 863.2 740.0 861.0ZM336.5 860.6C320.1 858.1 306.9 848.7 303.0 836.7C292.9 805.6 321.1 782.8 363.3 787.8C379.6 789.7 383.3 793.1 378.9 802.2C376.3 807.4 374.1 808.4 367.5 807.0C357.5 804.9 345.1 804.8 339.7 806.7C324.7 811.9 322.9 832.5 336.8 839.2C345.3 843.2 360.1 842.2 361.7 837.5C362.7 834.3 361.6 832.3 358.8 832.1C348.1 831.4 346.5 831.0 345.2 828.5C344.1 826.3 344.2 820.9 345.4 818.3C347.2 814.7 346.4 814.8 364.2 814.8C383.0 814.8 383.6 815.0 384.8 819.1C386.5 824.7 386.1 843.5 384.3 847.8C382.0 853.0 372.9 857.9 361.7 859.8C356.0 860.8 340.8 861.3 336.5 860.6ZM407.0 859.7C404.3 859.0 402.8 857.1 402.8 854.1C402.8 851.7 404.8 847.6 419.2 820.3C432.8 794.7 435.3 790.7 438.2 789.1C439.4 788.4 453.3 788.0 455.6 788.6C458.8 789.5 460.0 791.3 471.1 811.8C480.2 828.8 482.7 833.3 484.7 837.0C491.1 848.9 492.2 851.3 492.2 854.0C492.2 859.3 491.0 859.8 479.8 859.8C468.2 859.8 467.9 859.7 463.9 851.5C461.6 846.5 462.9 846.9 446.8 847.1C431.5 847.4 433.0 846.9 430.3 852.3C426.8 859.4 426.0 859.8 415.7 859.9C411.5 859.9 407.7 859.8 407.0 859.7ZM519.6 859.7C513.0 858.5 512.6 855.0 513.8 814.7C514.7 787.9 514.5 788.2 528.0 788.4C537.0 788.5 534.6 786.7 551.6 806.2C555.6 810.8 559.3 814.7 559.8 814.9C561.8 815.9 561.8 815.9 577.8 797.2C585.9 787.7 584.8 788.3 593.5 788.3C605.5 788.3 607.1 789.5 607.7 798.3C608.1 804.7 608.8 852.0 608.5 853.8C608.2 855.7 606.3 858.3 604.5 859.2C602.9 860.0 591.2 860.1 588.8 859.4C583.9 857.9 583.5 856.5 583.1 838.2C582.7 824.1 582.8 824.2 575.4 833.8C566.2 845.6 564.1 847.6 560.5 847.9C557.1 848.2 555.7 846.9 546.6 834.9C538.3 824.1 538.5 823.9 538.2 842.3C537.9 856.8 537.6 857.8 533.1 859.3C531.6 859.8 521.8 860.1 519.6 859.7ZM643.2 859.7C637.1 859.3 635.7 858.0 635.3 852.2C634.7 845.1 635.1 793.7 635.7 792.5C636.4 791.2 638.4 789.4 639.9 788.8C641.8 788.0 690.4 788.1 692.2 789.0C695.1 790.3 696.2 793.2 695.9 798.5C695.5 805.6 695.3 805.6 676.7 806.0C660.0 806.4 660.3 806.3 660.3 810.5C660.3 814.4 660.3 814.4 674.0 814.7C686.5 815.0 687.8 815.1 689.1 816.7C691.3 819.2 691.3 826.1 689.1 828.7C687.3 830.8 687.4 830.8 674.1 831.0C660.5 831.2 661.0 831.1 660.3 833.8C659.8 835.7 660.4 837.5 661.7 838.3C663.2 839.2 665.5 839.4 680.9 839.6C695.9 839.9 695.2 839.7 697.4 842.6C700.2 846.1 699.2 856.0 695.8 858.6C694.6 859.5 694.6 859.5 684.5 859.7C671.6 860.0 647.5 860.0 643.2 859.7ZM451.6 828.6C453.6 827.9 453.5 826.8 450.8 821.4C447.6 814.7 446.9 814.7 443.6 821.7C441.5 826.3 441.5 828.2 443.8 828.8C445.1 829.1 450.6 829.0 451.6 828.6ZM781.0 777.1C740.5 773.4 717.9 763.9 717.1 750.3C716.8 744.9 721.1 734.6 728.8 722.7C734.3 714.1 740.3 713.3 753.0 719.5C768.4 726.9 777.3 729.8 787.5 730.5C798.7 731.4 805.4 724.9 799.1 719.4C796.6 717.1 792.0 715.5 775.8 711.0C743.0 702.0 731.1 691.9 728.1 670.5C724.2 643.0 741.0 620.0 771.7 610.5C799.6 601.9 848.5 606.5 867.9 619.6C875.9 625.0 877.7 632.1 873.1 641.1C865.4 656.4 860.8 661.2 853.5 661.6C849.9 661.8 847.9 661.3 837.4 657.4C822.5 651.9 817.3 650.4 810.0 649.7C797.1 648.4 789.8 653.5 794.6 660.2C796.7 663.1 800.6 664.8 811.6 667.5C845.3 675.7 856.8 680.5 865.9 689.7C884.8 708.8 880.4 742.7 856.7 760.4C839.5 773.3 810.0 779.8 781.0 777.1ZM476.2 776.5C449.5 772.8 430.8 760.7 420.7 740.5C414.0 727.1 412.7 715.8 415.7 695.5C417.6 682.0 417.7 680.8 418.0 656.3C418.3 632.3 418.3 631.7 419.9 629.1C421.1 627.0 421.8 626.6 437.2 620.0C444.9 616.7 452.1 613.5 453.3 613.0C465.2 607.7 469.2 607.3 473.4 611.3C476.9 614.5 477.0 615.6 477.0 651.2C477.0 677.4 477.5 703.8 478.0 706.8C480.2 720.5 496.4 724.4 504.0 713.1C507.5 707.9 507.5 707.4 508.0 668.2C508.5 630.5 508.4 631.2 511.7 628.1C515.7 624.5 552.0 608.6 556.5 608.5C559.9 608.5 563.9 611.4 565.2 614.9C566.8 619.0 566.2 643.8 564.3 656.8C562.4 669.7 561.9 674.9 562.7 676.0C563.0 676.6 563.5 675.5 564.2 672.2C572.3 633.4 604.5 606.3 642.5 606.3C658.4 606.3 667.0 607.9 677.3 612.5C700.7 623.0 716.2 643.4 720.6 669.3C721.5 674.5 721.5 695.9 720.6 698.8C719.4 702.6 716.6 704.5 711.2 705.0C709.5 705.2 689.0 705.5 665.6 705.6C618.3 705.9 621.7 705.7 621.7 708.0C621.7 710.2 628.4 719.0 632.5 722.1C644.0 730.8 658.3 731.2 682.6 723.5C698.2 718.6 702.0 718.5 706.7 722.6C711.5 726.9 711.7 733.1 707.5 746.4C702.5 762.0 695.4 767.6 674.1 773.1C658.1 777.2 635.8 777.5 622.2 773.8C593.3 765.9 573.8 744.6 565.5 711.8C562.0 697.9 561.8 698.0 561.3 712.7C560.8 729.2 557.3 739.1 547.7 751.0C532.7 769.9 503.7 780.2 476.2 776.5ZM203.5 774.7C202.1 774.2 199.8 771.7 199.4 770.3C198.8 768.1 199.2 766.3 209.5 731.7C214.7 714.3 214.7 714.1 216.1 709.5C216.7 707.3 218.5 701.4 219.9 696.5C227.6 670.5 228.0 669.2 227.4 666.0C226.9 663.8 224.1 652.9 221.8 644.8C214.3 617.8 213.1 612.5 214.3 611.4C216.0 609.7 217.7 610.7 234.3 623.7C240.8 628.7 251.8 637.2 263.3 646.0C268.0 649.6 268.2 649.7 278.7 658.2C291.9 668.9 291.9 668.8 283.2 680.2C281.0 682.9 278.2 686.6 276.9 688.3C274.8 691.0 265.2 703.3 255.1 716.3C243.3 731.4 243.6 730.9 245.7 732.4C247.2 733.5 248.2 733.1 277.3 717.8C281.1 715.9 291.3 710.5 300.0 706.0C308.7 701.5 319.4 695.9 323.7 693.7C328.0 691.4 336.8 686.8 343.3 683.4C366.6 671.3 367.3 670.8 365.4 666.6C364.4 664.3 362.7 663.2 348.5 655.5C345.2 653.7 340.9 651.4 339.0 650.3C331.8 646.4 307.8 633.4 298.0 628.1C292.4 625.1 285.4 621.3 282.5 619.7C279.6 618.1 275.7 616.0 273.8 615.0C272.0 614.0 269.1 612.5 267.3 611.5C262.2 608.7 250.1 602.1 246.0 599.8C243.9 598.7 237.7 595.3 232.2 592.3C226.7 589.2 218.9 585.0 214.9 582.8C206.9 578.4 204.9 577.1 203.9 575.4C202.5 572.9 203.3 569.6 205.6 568.5C209.4 566.7 318.6 566.9 327.8 568.7C380.5 578.9 413.1 624.1 409.0 681.5C405.6 730.1 369.0 770.0 323.8 774.4C319.0 774.8 204.9 775.1 203.5 774.7ZM670.2 670.9C673.0 668.7 666.2 657.2 659.0 652.3C651.0 646.9 638.6 647.1 630.3 652.7C622.4 658.1 616.1 670.1 620.8 671.2C624.6 672.0 669.0 671.8 670.2 670.9ZM717.2 630.1C713.7 628.4 714.4 630.1 703.1 593.7C698.0 577.2 702.9 563.7 716.8 555.6C731.6 546.9 752.3 555.3 758.2 572.4C761.7 582.4 759.0 587.7 736.9 614.2C735.9 615.3 733.4 618.3 731.3 620.8C723.1 630.8 721.0 632.2 717.2 630.1Z" fill="currentColor"/></svg></div><span>© 2026 Due’s Games. X-Archer hâlâ geliştiriliyor, çıkışa kadar ayrıntılar değişebilir.</span><a href="mailto:info@duesgames.com">info@duesgames.com</a><a href="../xarcher/gizlilik.html">Gizlilik</a><a href="../xarcher/kosullar.html">Koşullar</a><a href="../xarcher/olasiliklar.html">Sandık olasılıkları</a><a href="../xarcher/hesap-sil.html">Hesap silme</a></div>
+ </div>
+</footer>
+<script>try{document.getElementById('lang').addEventListener('click',function(){sessionStorage.setItem('lang','1')})}catch(e){}</script>
+<script type="application/json" id="d">{"root": "../", "lang": "tr", "view": "3 boyutlu görünüm:", "arrows": "Çevirmek için sol ve sağ ok tuşlarını kullan.", "start": "archer_frost", "h": {"archer_frost": {"n": "Lyra", "s": 0, "k": "bow", "w": "bow_oak", "c": 8377599, "y": -0.25}, "archer_ranger": {"n": "Rowan", "s": 0, "k": "bow", "w": "bow_hunter", "c": 8377599, "y": -0.25}, "archer_shade": {"n": "Kael", "s": 0, "k": "bow", "w": "bow_frost", "c": 8377599, "y": -0.25}, "archer_polar": {"n": "Eryndor", "s": 0, "k": "bow", "w": "bow_dragon", "c": 8377599, "y": -0.25}, "glad_iron": {"n": "Garron", "s": 1, "k": "axe", "w": "axe_iron", "c": 16751178, "y": 0.45}, "glad_flame": {"n": "Darius", "s": 1, "k": "axe", "w": "axe_bronze", "c": 16751178, "y": 0.45}, "glad_valor": {"n": "Magnus", "s": 1, "k": "axe", "w": "axe_double", "c": 16751178, "y": 0.45}, "glad_sun": {"n": "Aureon", "s": 1, "k": "axe", "w": "axe_titan", "c": 16751178, "y": 0.45}, "mage_storm": {"n": "Orwyn", "s": 2, "k": "staff", "w": "staff_willow", "c": 13081599, "y": -0.05}, "mage_arcane": {"n": "Selene", "s": 2, "k": "staff", "w": "staff_crystal", "c": 13081599, "y": -0.05}, "mage_rime": {"n": "Elysia", "s": 2, "k": "staff", "w": "staff_storm", "c": 13081599, "y": -0.05}, "mage_grove": {"n": "Sylphara", "s": 2, "k": "staff", "w": "staff_star", "c": 13081599, "y": -0.05}}, "i": {"bow_oak": {"n": "Orman Yayı", "r": "Sıradan", "c": "#5cd152", "t": "Üstünde hâlâ yeşil bir yaprak var. Ustası kesmeye kıyamamış.", "x": 0, "y": 0}, "bow_hunter": {"n": "Rüzgâr Yayı", "r": "Seçkin", "c": "#4599ff", "t": "Rüzgâra tutunca usulca ıslık çalar.", "x": 0, "y": 1}, "bow_frost": {"n": "Ayaz Yayı", "r": "Nadir", "c": "#b86bfa", "t": "Uçlarındaki buz yazın bile erimez.", "x": 0, "y": 2}, "bow_dragon": {"n": "Kutup Yıldızı", "r": "Epik", "c": "#ffc233", "t": "Kuzeyi kendi bulur. Sana yalnızca sıkı tutmak kalır.", "x": 0, "y": 3}, "axe_iron": {"n": "Demir Balta", "r": "Sıradan", "c": "#5cd152", "t": "Kırmızı sargı elin kaymasın diye. Balta zaten kaymaz.", "x": 1, "y": 0}, "axe_bronze": {"n": "Kızıl Balta", "r": "Seçkin", "c": "#4599ff", "t": "Drakmor’da kırmızıya boyanan balta bir daha satılmaz.", "x": 1, "y": 1}, "axe_double": {"n": "Fırtına Baltası", "r": "Nadir", "c": "#b86bfa", "t": "Ağzındaki çatlaklar eskilikten değil. Onları şimşek bıraktı.", "x": 1, "y": 2}, "axe_titan": {"n": "Güneş Yaran", "r": "Epik", "c": "#ffc233", "t": "Öğle vakti ortasındaki taşa bakma.", "x": 1, "y": 3}, "staff_willow": {"n": "Çırak Asası", "r": "Sıradan", "c": "#5cd152", "t": "Arcanis’te herkes bununla başlar. Bazıları sonunda yine buna döner.", "x": 2, "y": 0}, "staff_crystal": {"n": "Kor Asası", "r": "Seçkin", "c": "#4599ff", "t": "Kristali dokununca soğuktur. Kor daha içeride.", "x": 2, "y": 1}, "staff_storm": {"n": "Ay Asası", "r": "Nadir", "c": "#b86bfa", "t": "Dolunayda kendi gölgesini bırakır.", "x": 2, "y": 2}, "staff_star": {"n": "Yıldız Dokuyan", "r": "Epik", "c": "#ffc233", "t": "Üç dünyanın yıldızlarını tek iplikte toplar.", "x": 2, "y": 3}, "helm_cap": {"n": "Deri Başlık", "r": "Sıradan", "c": "#5cd152", "t": "Yağmura birebir. Gerisi için hiç yoktan iyidir.", "x": 3, "y": 0}, "helm_iron": {"n": "Demir Kask", "r": "Seçkin", "c": "#4599ff", "t": "Ezikler eski sahibinden kalma. Şansı da öyle.", "x": 3, "y": 1}, "helm_knight": {"n": "Şövalye Kaskı", "r": "Nadir", "c": "#b86bfa", "t": "Mavi sorguç dosta nereye bakacağını söyler. Rakibe de.", "x": 3, "y": 2}, "helm_crown": {"n": "Savaş Tacı", "r": "Epik", "c": "#ffc233", "t": "Hükmetmek için taç, bunu yapacak kadar yaşamak için miğfer.", "x": 3, "y": 3}, "armor_leather": {"n": "Deri Zırh", "r": "Sıradan", "c": "#5cd152", "t": "Üstünde olduğunu unutacak kadar hafif. Lazım olana kadar.", "x": 4, "y": 0}, "armor_chain": {"n": "Zincir Zırh", "r": "Seçkin", "c": "#4599ff", "t": "Tek tek kapatılmış binlerce halka.", "x": 4, "y": 1}, "armor_plate": {"n": "Plaka Zırh", "r": "Nadir", "c": "#b86bfa", "t": "Girerken ağır gelir, çıkarken iyi ki dersin.", "x": 4, "y": 2}, "armor_dragon": {"n": "Ejder Zırhı", "r": "Epik", "c": "#ffc233", "t": "Bir pulu eksik. O, ejderhada kaldı.", "x": 4, "y": 3}, "shield_wood": {"n": "Tahta Kalkan", "r": "Sıradan", "c": "#5cd152", "t": "Meşe, demir ve yüz talim okunun izi.", "x": 5, "y": 0}, "shield_round": {"n": "Yuvarlak Kalkan", "r": "Seçkin", "c": "#4599ff", "t": "Ortasındaki yüz bugüne kadar gözünü ilk kırpan olmadı.", "x": 5, "y": 1}, "shield_tower": {"n": "Kule Kalkanı", "r": "Nadir", "c": "#b86bfa", "t": "Arkasına geçtin mi kule sensin.", "x": 5, "y": 2}, "shield_aegis": {"n": "Aegis", "r": "Epik", "c": "#ffc233", "t": "Güneşi saklamaz. Bir tane taşır.", "x": 5, "y": 3}}}</script>
+<script>
+(function(){
+var hero=document.getElementById('hero'),scene=document.getElementById('scene'),stage=document.getElementById('stage'),cv=document.getElementById('cv'),
+ c=cv.getContext('2d'),msg=document.getElementById('msg'),hud=document.getElementById('hud'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,
+ W={land:{g:430,d:0,b:1.1},sea:{g:70,d:1.15,b:2.1},space:{g:0,d:0,b:.3}},w=W.land,
+ BOW={x:92,y:222},VMAX=860,R=37,k=1,goal=1130,home=640,ball,arrow=null,axe=null,sparks=[],drag=null,cool=0,foe=0,played=false,over=0,last=0,seen=true,clock=0;
+var ballImg=new Image();ballImg.onload=function(){draw()};ballImg.src='../ball.webp';
+function reset(){ball={x:home,y:338,vx:0,vy:0,a:0};arrow=axe=null;over=0}
+function size(){var r=stage.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;k=cv.width/1280;
+ var vis=Math.min(1280,scene.clientWidth/r.width*1280);home=Math.round(vis*.5)+(vis<1200?40:0);goal=vis<1200?vis-46:1130;reset();draw()}
+function tell(t){if(msg.textContent!==t)msg.textContent=t}
+function step(p,dt){var f=Math.exp(-w.d*dt);p.vx*=f;p.vy=p.vy*f+w.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+function shoot(vx,vy){if(cool>0||over||arrow)return;arrow={x:BOW.x,y:BOW.y,vx:vx,vy:vy};cool=.5;if(!played){played=true;foe=2.6}}
+function solve(tx,ty){var best=1e9,o=null;for(var a=-70;a<=60;a+=.5){var r=a*Math.PI/180,p={x:BOW.x,y:BOW.y,vx:Math.cos(r)*800,vy:Math.sin(r)*800};
+ for(var i=0;i<150&&p.x<tx+20&&p.y<620;i++){step(p,.016);var e=Math.hypot(p.x-tx,p.y-ty);if(e<best-.5){best=e;o=[Math.cos(r)*800,Math.sin(r)*800]}}}return o}
+function boom(x,y,col){for(var i=0;i<(still?0:14);i++){var a=Math.random()*6.28,s=60+Math.random()*190;sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:.45,c:col})}}
+function tick(dt){
+ clock+=dt;cool-=dt;
+ if(over){over-=dt;if(over<=0){reset();tell("Geri çek ve bırak, ok gitsin")}}
+ if(arrow){step(arrow,dt);
+  if(!over&&Math.hypot(arrow.x-ball.x,arrow.y-ball.y)<R+6){ball.vx+=205;ball.vy+=(ball.y-arrow.y)*1.4;boom(arrow.x,arrow.y,'#fff4d6');arrow=null;tell("İsabet! Küreyi karşı kulenin ötesine it")}
+  else if(arrow.y>560||arrow.x>1320||arrow.y<-400){if(!over)tell(arrow.x<ball.x?"Kısa kaldı":"Iskaladın. Yeniden nişan al");arrow=null}}
+ if(played&&!over){foe-=dt;if(foe<=0&&!axe){foe=3.4;var s=goal+60;axe={x0:s,y0:235,x1:ball.x+R*.6,y1:ball.y,t:0}}}
+ if(axe){axe.t+=dt/.95;var q=Math.min(1,axe.t);axe.x=axe.x0+(ball.x+R*.6-axe.x0)*q;axe.y=axe.y0+(ball.y-axe.y0)*q-Math.sin(q*Math.PI)*(w.g?95:10);
+  if(q>=1){if(!over){ball.vx-=150;boom(axe.x,axe.y,'#ff9b6b');tell("Gladyatör karşılık verdi")}axe=null}}
+ ball.vx*=Math.exp(-w.b*dt);ball.vy+=(338-ball.y)*5*dt;ball.vy*=Math.exp(-2.4*dt);ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.a+=ball.vx*dt/R;
+ if(!over){if(ball.x>goal-R){over=2.6;boom(ball.x,ball.y,'#f6d88a');boom(ball.x,ball.y,'#fff4d6');tell("Bu raunt senin!")}
+  else if(ball.x<150){over=2.6;tell("Bu kez o kazandı. Bir daha dene")}}
+ for(var i=sparks.length;i--;){var p=sparks[i];p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;if(p.t<=0)sparks.splice(i,1)}
+}
+function draw(){
+ c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,1280,576);
+ var bob=still?0:Math.sin(clock*1.6)*3;
+ if(w.g>200){c.fillStyle='rgba(20,40,20,.28)';c.beginPath();c.ellipse(ball.x,470,34,6,0,0,7);c.fill()}
+ c.save();c.translate(ball.x,ball.y+bob);c.rotate(ball.a);if(ballImg.width)c.drawImage(ballImg,-41,-37,82,74);c.restore();
+ if(drag&&drag.p>.08){var p={x:BOW.x,y:BOW.y,vx:drag.vx,vy:drag.vy};for(var i=1;i<=30;i++){step(p,.022);if(i%2===0){c.globalAlpha=1-i/36;c.fillStyle='#fff';c.strokeStyle='#141b33';c.lineWidth=1.5;c.beginPath();c.arc(p.x,p.y,4.2,0,7);c.fill();c.stroke()}}c.globalAlpha=1}
+ if(arrow){c.save();c.translate(arrow.x,arrow.y);c.rotate(Math.atan2(arrow.vy,arrow.vx));c.lineCap='round';c.strokeStyle='#141b33';c.lineWidth=7;c.beginPath();c.moveTo(-40,0);c.lineTo(2,0);c.stroke();c.strokeStyle='#e9c27a';c.lineWidth=3.5;c.beginPath();c.moveTo(-40,0);c.lineTo(0,0);c.stroke();
+  c.fillStyle='#bfe6ff';c.strokeStyle='#141b33';c.lineWidth=2;c.beginPath();c.moveTo(15,0);c.lineTo(-2,-7);c.lineTo(2,0);c.lineTo(-2,7);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#3d6fd6';c.beginPath();c.moveTo(-32,0);c.lineTo(-44,-7);c.lineTo(-48,-7);c.lineTo(-41,0);c.lineTo(-48,7);c.lineTo(-44,7);c.closePath();c.fill();c.stroke();c.restore()}
+ if(axe&&axe.x){c.save();c.translate(axe.x,axe.y);c.rotate(-axe.t*15);c.lineCap='round';c.strokeStyle='#141b33';c.lineWidth=9;c.beginPath();c.moveTo(0,22);c.lineTo(0,-18);c.stroke();c.strokeStyle='#8a5530';c.lineWidth=5;c.stroke();
+  c.fillStyle='#d5dbe6';c.strokeStyle='#141b33';c.lineWidth=2.5;c.beginPath();c.moveTo(-2,-20);c.quadraticCurveTo(-12,-24,-19,-29);c.quadraticCurveTo(-27,-12,-19,3);c.quadraticCurveTo(-12,-4,-2,-7);c.closePath();c.fill();c.stroke();c.restore()}
+ sparks.forEach(function(p){c.globalAlpha=Math.max(0,p.t/.45);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,4,0,7);c.fill()});c.globalAlpha=1;
+}
+function loop(t){if(!seen){last=0;return}var dt=last?Math.min(.033,(t-last)/1000):.016;last=t;tick(dt);draw();requestAnimationFrame(loop)}
+function at(e){var r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1280,y:(e.clientY-r.top)/r.height*576}}
+scene.addEventListener('pointerdown',function(e){if(e.button||hud.contains(e.target))return;var p=at(e);drag={x:p.x,y:p.y,p:0,id:e.pointerId};try{scene.setPointerCapture(e.pointerId)}catch(_){}});
+scene.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var p=at(e),dx=drag.x-p.x,dy=drag.y-p.y,l=Math.hypot(dx,dy);drag.p=Math.min(1,l/150);if(l){drag.vx=dx/l*VMAX*(.35+.65*drag.p);drag.vy=dy/l*VMAX*(.35+.65*drag.p)}});
+scene.addEventListener('pointerup',function(e){if(!drag)return;var d=drag,p=at(e);drag=null;if(d.p>.08){if(d.vx>0)shoot(d.vx,d.vy);else tell("Kürenin tersine çek, sonra bırak")}else{var s=solve(p.x,p.y);if(s)shoot(s[0],s[1])}});
+scene.addEventListener('pointercancel',function(){drag=null});
+scene.addEventListener('keydown',function(e){if(e.target===scene&&(e.key==='Enter'||e.key===' ')){e.preventDefault();var s=solve(ball.x-10,ball.y);if(s)shoot(s[0],s[1])}});
+[].forEach.call(document.querySelectorAll('input[name=w]'),function(i){i.checked=i.value==='land';i.addEventListener('change',function(){w=W[i.value];hero.className='hero '+(i.value==='land'?'':i.value);played=false;reset();
+ tell({land:"Yerçekimi her atışı büker",sea:"Su oku yavaşlatır",space:"Yerçekimi yok. Ok dümdüz gider"}[i.value])})});
+new IntersectionObserver(function(x){var v=x[0].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(loop)}seen=v}).observe(scene);
+window.addEventListener('resize',size);size();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('d').textContent),$=function(s,e){return (e||document).querySelector(s)},A=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
+var cast=$('#heroes'),cv=$('#hv'),view=$('#heroview'),iv=$('#itemview'),ic=$('#ic'),mod=null,HS=null,IS=null,hero=D.start,arm={},item=null,dead=false;
+function press(list,b){list.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+function busy(v,p){v.classList.toggle('busy',p<1);$('.bar i',v).style.width=Math.round(p*100)+'%'}
+function get(){if(!mod)mod=import(D.root+'3d/viewer.js');return mod}
+function none(v){v.classList.remove('busy','live');v.classList.add('no3d')}
+function h3d(){var h=D.h[hero];view.classList.remove('live');$('#herr').hidden=true;busy(view,.04);
+ HS.show({id:hero,weapon:arm[hero]||h.w,kind:h.k,color:h.c,yaw:h.y},function(p){busy(view,Math.max(.04,p*.97))}).then(function(ok){if(!ok)return;busy(view,1);requestAnimationFrame(function(){requestAnimationFrame(function(){view.classList.add('live')})})}).catch(function(){busy(view,1);$('#herr').hidden=false})}
+function pick(id,user){hero=id;var h=D.h[id];press(A('.face'),$('.face[data-h='+id+']'));A('.tale').forEach(function(t){t.hidden=t.id!=='t-'+id});
+ A('.back').forEach(function(b,i){b.classList.toggle('on',i===h.s)});$('#poster').src=D.root+'img/hero/'+id+'.webp';cv.setAttribute('aria-label',D.view+' '+h.n+'. '+D.arrows);if(HS)h3d();
+ if(user){try{history.replaceState(null,'','#'+h.n.toLowerCase())}catch(e){}}}
+A('.face').forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.h,true)})});
+A('.arms button').forEach(function(b){b.addEventListener('click',function(){press(A('button',b.parentNode),b);arm[hero]=b.dataset.i;if(HS&&view.classList.contains('live'))HS.weapon(b.dataset.i).catch(function(){})})});
+$('#atk').addEventListener('click',function(){if(HS)HS.play('attack')});$('#chr').addEventListener('click',function(){if(HS)HS.play('cheer')});
+function i3d(){iv.classList.remove('live');$('#ierr').hidden=true;busy(iv,.04);IS.show({id:item,color:parseInt(D.i[item].c.slice(1),16)},function(p){busy(iv,Math.max(.04,p*.97))}).then(function(ok){if(!ok)return;busy(iv,1);requestAnimationFrame(function(){requestAnimationFrame(function(){iv.classList.add('live')})})}).catch(function(){busy(iv,1);$('#ierr').hidden=false})}
+function take(b){item=b.dataset.i;var x=D.i[item];press(A('.rack button'),b);$('.bench').style.setProperty('--rc',x.c);$('#iname').textContent=x.n;$('#iname').lang=item==='shield_aegis'?'en':D.lang;$('#irare').textContent=x.r;$('#itext').textContent=x.t;ic.setAttribute('aria-label',D.view+' '+x.n+'. '+D.arrows);var p=$('.bench .pic');p.style.setProperty('--k',x.x);p.style.setProperty('--n',x.y);if(IS)i3d()}
+A('.rack button').forEach(function(b){b.addEventListener('click',function(){take(b)})});
+A('.places button').forEach(function(b){b.addEventListener('click',function(){press(A('.places button'),b);var i=$('#wi');i.src=D.root+'img/world/'+b.dataset.w+'.webp';i.alt=b.textContent;$('#wn').textContent=b.textContent})});
+function near(el,mk,on){var st=null,ok=false;new IntersectionObserver(function(x){if(x[0].isIntersecting&&!ok&&!dead){ok=true;get().then(function(m){if(!m.can3d()){dead=true;none(el);return}st=mk(m);st.active(true)}).catch(function(){none(el)})}},{rootMargin:'500px 0px'}).observe(el);
+ new IntersectionObserver(function(x){if(st)st.active(x[0].isIntersecting)}).observe(el)}
+var want=location.hash.slice(1).toLowerCase(),from=Object.keys(D.h).filter(function(k){return D.h[k].n.toLowerCase()===want})[0];
+if(from){pick(from);addEventListener('load',function(){cast.scrollIntoView()})}else{A('.face').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.h===hero)})}
+item=$('.rack button[aria-pressed=true]').dataset.i;
+near(view,function(m){try{HS=m.stage(cv)}catch(e){dead=true;none(view);none(iv);throw e}h3d();return HS});near(iv,function(m){IS=m.stage(ic,{item:true});i3d();return IS});
+window.__site={get hero(){return HS},get item(){return IS},pick:pick};
+})();
+</script>
+</body>
+</html>
